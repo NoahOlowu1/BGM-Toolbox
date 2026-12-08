@@ -1,6 +1,6 @@
 [package]
 name = "bgm-toolbox"
-version = "0.2.0"
+version = "0.3.0"
 description = "BGM-Toolbox desktop application"
 authors = ["BGM-Toolbox"]
 edition = "2021"
