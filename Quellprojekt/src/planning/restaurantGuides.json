@@ -1,0 +1,1971 @@
+{
+  "19864915-2e5e-4cb1-9c44-000000000001": {
+    "title": "Dienstpläne früh und verbindlich veröffentlichen",
+    "setting": "Küche, Service, Bar",
+    "days": 56,
+    "sources": [
+      "schedule",
+      "gav"
+    ],
+    "description": "Spät publizierte Pläne und kurzfristige Wechsel erschweren Erholung und private Planung.",
+    "metric": "Fristgerechte Pläne und Änderungen nach Publikation pro Planzyklus; Planbarkeit mit derselben Teamfrage prüfen.",
+    "milestones": [
+      {
+        "title": "Planbarkeit erfassen",
+        "detail": "Vergleiche je zwei frühere Planzyklen in Küche und Service auf Publikationsdatum und Änderungen. Kläre mit dem Team Verfügbarkeiten und den anwendbaren L-GAV.",
+        "goals": [
+          "Publikationsvorlauf und Änderungen pro Bereich gezählt",
+          "Stichtag und Planungsverantwortung mit dem Team vereinbart"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Ersten Plan verbindlich freigeben",
+        "detail": "Plane Spitzen und Abwesenheiten früh ein. Lege fest, wo die gültige Version steht und wie Änderungen abgesprochen und festgehalten werden.",
+        "goals": [
+          "Erster Plan zum vereinbarten Stichtag zugänglich",
+          "Änderungsweg an einem konkreten Schichttausch ausprobiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Planbarkeit nach zwei Zyklen prüfen",
+        "detail": "Vergleiche den Vorlauf und die kurzfristigen Wechsel mit den bisherigen Zyklen. Frage Küche und Service, ob sie ihre Freizeit besser planen können.",
+        "goals": [
+          "Zwei Planzyklen mit der Ausgangslage verglichen",
+          "Regel für die häufigste verbleibende Ausnahme angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000002": {
+    "title": "Schichttausch fair regeln",
+    "setting": "Küche, Service, Bar",
+    "days": 35,
+    "sources": [
+      "schedule",
+      "gav"
+    ],
+    "description": "Unklare Zusagen führen zu Doppelbelegungen, Engpässen und Druck auf Einzelne.",
+    "metric": "Zeit bis zur Bestätigung und nicht abgedeckte Schichten während des Pilots.",
+    "milestones": [
+      {
+        "title": "Tauschfälle erfassen",
+        "detail": "Sammle typische Anfragen anonymisiert. Unterscheide kurzfristige Ausfälle, private Tauschwünsche und Tausch für fehlende Qualifikationen.",
+        "goals": [
+          "Drei typische Tauschfälle beschrieben",
+          "Entscheidende Rolle und Stellvertretung benannt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Tauschweg im Dienstplan testen",
+        "detail": "Lege einen Kanal mit Antwortfrist fest. Prüfe vor Freigabe Besetzung, Qualifikation und Ruhezeit. Die gültige Fassung bleibt im Dienstplan.",
+        "goals": [
+          "Zustimmung und Planänderung bei einem Testtausch nachvollziehbar",
+          "Ablauf bei Nichtbesetzung oder fehlender Antwort getestet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Fairness und Tempo prüfen",
+        "detail": "Vergleiche offene Gesuche und Wartezeiten. Frage, ob dieselben Personen überproportional einspringen.",
+        "goals": [
+          "Wartezeit und offene Tausche ausgewertet",
+          "Regel gegen wiederholte ungleiche Belastung vereinbart"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000003": {
+    "title": "Späten Schlussdienst und frühen Küchendienst entflechten",
+    "setting": "Küche, Service, Bar",
+    "days": 42,
+    "sources": [
+      "schedule",
+      "gav"
+    ],
+    "description": "Wer spät abschliesst und früh wieder beginnt, hat wenig Erholungszeit.",
+    "metric": "Kurze Wechsel anhand effektiv erfasster End- und Startzeiten pro Zyklus vergleichen.",
+    "milestones": [
+      {
+        "title": "Kurze Wechsel erkennen",
+        "detail": "Lies die tatsächlich erfassten Schluss- und Startzeiten gemeinsam mit der Planung. Prüfe die anwendbaren Ruhezeitvorschriften.",
+        "goals": [
+          "Problematische Wechsel je Rolle kartiert",
+          "Betroffene Abschluss- und Frühaufgaben beschrieben"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Schluss- und Frühaufgaben neu verteilen",
+        "detail": "Bilde getrennte Abschluss- und Eröffnungsschichten, wo möglich. Prüfe auch Putzschluss, Inventur und Sonntagsbrunch.",
+        "goals": [
+          "Ersatzbesetzung für besonders kurze Wechsel geplant",
+          "Neuer Plan in einer Wochenendfolge getestet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Erholung und Abweichungen prüfen",
+        "detail": "Vergleiche zwei tatsächliche Planfolgen. Halte fest, welche Aufgaben wieder zu späten Abschlüssen führen.",
+        "goals": [
+          "Zahl kurzer Wechsel vor und nach dem Pilot verglichen",
+          "Anpassung für wiederkehrende späte Aufgaben beschlossen"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000004": {
+    "title": "Mehrarbeit nach Banketten und Saisonspitzen ausgleichen",
+    "setting": "Küche, Service",
+    "days": 56,
+    "sources": [
+      "gav",
+      "org"
+    ],
+    "description": "Ungeplante Mehrarbeit häuft sich, wenn Zeitguthaben nach Spitzen im Alltag untergehen.",
+    "metric": "Zeitguthaben und vereinbarte Ausgleichstermine betrieblich prüfen; nur Summen teilen.",
+    "milestones": [
+      {
+        "title": "Spitzen und Zeitguthaben erfassen",
+        "detail": "Prüfe Zeiterfassung aus einer stark ausgelasteten Woche und ordne die Ursachen Bankett, längerer Service oder Unterbesetzung zu.",
+        "goals": [
+          "Mehrarbeit je Ursache auf Gruppenebene erfasst",
+          "Zuständigkeit für Kontrolle und Ausgleich festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Erholung im Folgeplan reservieren",
+        "detail": "Plane Abbau oder Abgeltung nach den anwendbaren Regeln. Sorge dafür, dass die Entlastung keinen neuen Engpass in Küche oder Service erzeugt.",
+        "goals": [
+          "Konkrete Termine oder Abgeltung mit Betroffenen geklärt",
+          "Ersatzbesetzung für geplante Entlastungszeiten geklärt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Offene Guthaben nachhalten",
+        "detail": "Vergleiche die vereinbarten und tatsächlich realisierten Termine. Bearbeite die häufigste Quelle neuer Mehrarbeit.",
+        "goals": [
+          "Offene Guthaben kontrolliert und Ausnahmen geklärt",
+          "Organisatorische Änderung für die nächste Spitze beschlossen"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000005": {
+    "title": "Dienstchat und Erreichbarkeit nach Feierabend begrenzen",
+    "setting": "Gesamtbetrieb",
+    "days": 21,
+    "sources": [
+      "org",
+      "who"
+    ],
+    "description": "Dienstanfragen und nicht dringende Nachrichten reichen oft in die Freizeit hinein.",
+    "metric": "Nicht dringende Kontakte ausserhalb geplanter Dienste und erlebte Planbarkeit prüfen.",
+    "milestones": [
+      {
+        "title": "Dringlichkeit unterscheiden",
+        "detail": "Besprecht Beispiele aus Dienstchat, Reservation und Ausfall. Legt fest, wer echte Ausfälle bearbeitet.",
+        "goals": [
+          "Dringende und reguläre Nachrichten anhand von Beispielen getrennt",
+          "Kontakt für dringende Ausfälle benannt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Nachrichtenregel ausprobieren",
+        "detail": "Sende reguläre Mitteilungen zu vereinbarten Zeiten und bündle sie. Schaffe eine Lösung für Mitarbeitende ohne private App.",
+        "goals": [
+          "Antwortzeiten und Ersatzkanal kommuniziert",
+          "Kanalregel in einer Woche mit Abenddiensten ausprobiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Freizeit-Unterbrechungen auswerten",
+        "detail": "Zähle nicht dringende Kontakte ohne Nachrichteninhalte zu speichern. Korrigiere die Regel, wenn Erreichbarkeit nur auf eine andere Person verlagert wurde.",
+        "goals": [
+          "Unterbrechungen vor und nach dem Pilot verglichen",
+          "Belastung der zuständigen Person überprüft"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000006": {
+    "title": "Pausenvertretung für Küche und Service organisieren",
+    "setting": "Küche, Service, Abwasch",
+    "days": 28,
+    "sources": [
+      "pause",
+      "org"
+    ],
+    "description": "Mitten im Service fallen Pausen aus, wenn niemand Pass, Station oder Gästebereich übernimmt.",
+    "metric": "Genommene Pausen gegenüber geplanten Pausen in vergleichbaren Schichten zählen.",
+    "milestones": [
+      {
+        "title": "Pausenlücken erkennen",
+        "detail": "Vergleiche geplante und tatsächlich genommene Pausen in Mittag- und Abendservice. Wende die einschlägigen Pausenregeln an.",
+        "goals": [
+          "Ausfallgründe und Engpassstationen erfasst",
+          "Pausenfenster für beide Servicezeiten festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Vertretung pro Station testen",
+        "detail": "Benenne Schichtvertretungen für Pass, Servicezonen und Abwasch. Verlege Pausen bei Spitzen nach einem vorher besprochenen Ablauf.",
+        "goals": [
+          "Pausenvertretung im Dienstplan sichtbar",
+          "Vertretung in je einem Mittag- und Abendservice erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Pausenausfälle korrigieren",
+        "detail": "Vergleiche genommene und geplante Pausen. Passe Besetzung oder Ablauf dort an, wo Ausfälle wiederkehren.",
+        "goals": [
+          "Zwei vergleichbare Servicewochen ausgewertet",
+          "Konkrete Korrektur für die häufigste Pausenlücke beschlossen"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000007": {
+    "title": "Reservationen an Küchen- und Servicekapazität koppeln",
+    "setting": "Küche, Service, Reservation",
+    "days": 42,
+    "sources": [
+      "sector",
+      "org"
+    ],
+    "description": "Gleichzeitige Bestellungen überlasten Pass und Service, besonders bei Gruppen und Lieferbestellungen.",
+    "metric": "Zeitfenster über Kapazitätsgrenze, Wartezeit und erlebte Arbeitslast gemeinsam betrachten.",
+    "milestones": [
+      {
+        "title": "Engpass pro Zeitfenster bestimmen",
+        "detail": "Beobachte den Übergang von Ankunft zu Bestellung und Pass. Vergleiche Gruppen, normale Reservationen und Liefergeschäft.",
+        "goals": [
+          "Engpass und verfügbare Rollen je Zeitfenster erfasst",
+          "Ein realistisches Belegungslimit mit Küche und Service festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Sitzzeiten und Zusatzaufträge steuern",
+        "detail": "Staffle Reservationen. Lege fest, wer bei Spitzen spontane Gäste, Lieferaufträge oder Sondermenüs begrenzen darf.",
+        "goals": [
+          "Neue Staffelung im Reservationssystem hinterlegt",
+          "Entscheid bei Überlast in einer Spitzenzeit getestet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Stau und Nebenwirkungen prüfen",
+        "detail": "Vergleiche Wartezeiten und Ansammlung offener Bestellungen an ähnlichen Tagen. Prüfe, ob Stau auf Abwasch oder Bar verschoben wurde.",
+        "goals": [
+          "Vergleich für ähnliche Schichten dokumentiert",
+          "Kapazitätsregel mit beiden Teams angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000008": {
+    "title": "Personalausfälle mit geplanter Reserve abfedern",
+    "setting": "Küche, Service, Bar",
+    "days": 42,
+    "sources": [
+      "sector",
+      "org"
+    ],
+    "description": "Absenzspitzen führen zu Überstunden oder allein besetzten Schlüsselstationen.",
+    "metric": "Unterbesetzte Dienste, Überstunden und Nutzung der Reserve erfassen.",
+    "milestones": [
+      {
+        "title": "Kritische Mindestbesetzung festlegen",
+        "detail": "Erfasse Rollen, deren Ausfall den Ablauf blockiert. Bestimme für jede Rolle eine eingearbeitete Vertretung oder eine reduzierte Betriebsoption.",
+        "goals": [
+          "Kritische Rollen und Mindestbesetzung definiert",
+          "Freiwillige und rechtskonforme Reserveoption geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Ausfallablauf erproben",
+        "detail": "Lege Reihenfolge und Zeitpunkt für Vertretung, reduziertes Angebot oder weniger Tische fest. Teste den Ablauf mit einer Übung.",
+        "goals": [
+          "Entscheidkette bei einem simulierten Ausfall durchgespielt",
+          "Regeln für Arbeitszeit und häufiges Einspringen geprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Die tatsächliche Zusatzlast prüfen",
+        "detail": "Werte aus, wer eingesprungen ist und wie oft. Plane zusätzliche Einarbeitung, wenn die Reserve immer bei derselben Person landet.",
+        "goals": [
+          "Beanspruchung der Reserve nach Rolle überprüft",
+          "Massnahme gegen eine einseitige Verteilung beschlossen"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000009": {
+    "title": "Körperlich belastende Küchenaufgaben sinnvoll rotieren",
+    "setting": "Küche, Abwasch",
+    "days": 35,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Lange Phasen mit wiederholten Bewegungen, Hitze oder schwerem Tragen konzentrieren die Belastung.",
+    "metric": "Dauer der belastenden Aufgaben und betriebliche Beobachtung vor und nach dem Pilot.",
+    "milestones": [
+      {
+        "title": "Belastung am Posten erfassen",
+        "detail": "Beobachte Portionieren, Schneiden und Abwasch in typischen Schichten. Erfasse Dauer, Kraftaufwand und Haltungen je Aufgabe.",
+        "goals": [
+          "Belastende Aufgaben und Zeitanteile dokumentiert",
+          "Fachlich geeignete Wechselaufgaben ausgewählt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Sichere Rotation ausprobieren",
+        "detail": "Wechsle zwischen unterschiedlich belastenden Aufgaben. Kläre Einweisung und Verantwortlichkeiten, bevor jemand einen neuen Posten übernimmt.",
+        "goals": [
+          "Postenwechsel mit passenden Qualifikationen eingeplant",
+          "Rotation in einer Spitzen- und einer normalen Schicht erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Prüfen, ob Belastung verteilt und reduziert wird",
+        "detail": "Vergleiche die längsten Belastungsblöcke und hole Rückmeldung ein. Plane technische Verbesserungen bei weiterhin hoher Belastung.",
+        "goals": [
+          "Belastungsdauer verglichen und Rückmeldung eingeholt",
+          "Rotationsplan oder technische Abhilfe angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000010": {
+    "title": "Unterbrechungen am Pass bündeln",
+    "setting": "Küche und Service",
+    "days": 28,
+    "sources": [
+      "sector",
+      "who"
+    ],
+    "description": "Unkoordinierte Nachfragen am Pass unterbrechen laufende Arbeit und erhöhen Fehlerdruck.",
+    "metric": "Vermeidbare Unterbrechungen und falsch weitergereichte Bestellungen je Service vergleichen.",
+    "milestones": [
+      {
+        "title": "Unterbrechungen beobachten",
+        "detail": "Zähle Rückfragen für fehlende Angaben, Sonderwünsche und Fehlerkorrekturen in zwei Services. Bestimme, was sofort geklärt werden muss.",
+        "goals": [
+          "Wiederkehrende Unterbrechungsgründe gezählt",
+          "Dringende Ausnahmen mit Küche und Service geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Eine Kontaktrolle am Pass erproben",
+        "detail": "Weise Rückfragen einer Serviceperson zu und verwende eine vereinbarte Stelle für Änderungen. Sicherheitsrelevante Informationen unverzüglich weitergeben.",
+        "goals": [
+          "Kontaktrolle je Pilotschicht besetzt",
+          "Ausnahmeweg für dringende Angaben durchgespielt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Störungen und Rückfragen neu zählen",
+        "detail": "Vergleiche ähnliche Services und prüfe, ob der neue Ablauf dringende Rückfragen verzögert.",
+        "goals": [
+          "Rückfragen und verzögerte dringende Meldungen verglichen",
+          "Kontaktregel mit Küche und Service angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000011": {
+    "title": "Waren und Mise en place vor dem Service abgleichen",
+    "setting": "Küche, Lager, Service",
+    "days": 21,
+    "sources": [
+      "sector"
+    ],
+    "description": "Fehlende Zutaten und Material lösen hektische Suche, Nachbestellungen und Zusatzarbeit aus.",
+    "metric": "Fehlteile nach Servicebeginn und abgezeichnete Vorbereitungschecks.",
+    "milestones": [
+      {
+        "title": "Häufige Fehlteile bestimmen",
+        "detail": "Sammle Fehlteile aus drei Schichten. Lege für kritische Zutaten, Verbrauchsmaterial und sauberes Geschirr sinnvolle Mengen fest.",
+        "goals": [
+          "Wiederkehrende Fehlteile und Mindestmengen dokumentiert",
+          "Verantwortung für Abgleich und Ersatz geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Vorbereitungscheck vor Öffnung durchführen",
+        "detail": "Teste eine kurze Liste am Lager oder Pass. Melde abweichende Verfügbarkeit früh an den Service.",
+        "goals": [
+          "Check vor drei Pilotschichten durchgeführt",
+          "Fehlmengen und Ersatzangebot vor Öffnung kommuniziert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nacharbeit im Service auswerten",
+        "detail": "Vergleiche spontane Materialgänge und Fehlbestellungen mit der Ausgangslage. Streiche Checkpunkte ohne Nutzen.",
+        "goals": [
+          "Fehlteile und spontane Wege nach Servicebeginn ausgewertet",
+          "Checkliste auf die relevanten Positionen gekürzt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000012": {
+    "title": "Bestellfehler und Nacharbeit zwischen Service und Küche senken",
+    "setting": "Küche, Service",
+    "days": 42,
+    "sources": [
+      "sector",
+      "who"
+    ],
+    "description": "Fehlbestellungen binden Zeit und verschärfen Stress in Spitzen.",
+    "metric": "Korrekturen und Neuzubereitungen je beobachtetem Service vergleichen.",
+    "milestones": [
+      {
+        "title": "Typische Fehler eingrenzen",
+        "detail": "Erfasse, ob Fehler an Tischzuordnung, unleserlichen Änderungen oder fehlender Rückbestätigung entstehen. Sammle Fälle ohne Personennamen.",
+        "goals": [
+          "Grösste Fehlerquelle aus realen Services ausgewählt",
+          "Ausgangszahl für Vergleichsschichten erfasst"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Einen Übertragungsweg testen",
+        "detail": "Definiere Pflichtangaben am Kassensystem und Rückbestätigung bei Änderungen. Vorgaben zur Lebensmittelsicherheit separat berücksichtigen.",
+        "goals": [
+          "Neuer Ablauf bei Bestelländerung praktisch getestet",
+          "Küche und Service im Pilot gleich eingewiesen"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nacharbeit und Abläufe vergleichen",
+        "detail": "Zähle Korrekturen erneut und prüfe, ob das System mehr Rückfragen auslöst. Passe nur die tatsächlich wirksamen Felder an.",
+        "goals": [
+          "Neuzubereitungen vor und nach dem Pilot verglichen",
+          "Bestellmaske oder Rückbestätigung bedarfsgerecht angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000013": {
+    "title": "Schwere Lieferungen und Getränkekisten mit Transporthilfen bewegen",
+    "setting": "Warenannahme, Lager, Bar",
+    "days": 42,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Kisten, Getränke und Säcke belasten Rücken und Schultern, besonders auf engen Wegen.",
+    "metric": "Beobachtete Transporte mit geeigneter Hilfe und beseitigte Hindernisse auf dem Lieferweg.",
+    "milestones": [
+      {
+        "title": "Lastwege beurteilen",
+        "detail": "Begehe Lieferweg, Treppen und Lager mit den Mitarbeitenden. Ermittle Lasten, Häufigkeit und Wege mit ungünstigen Griffen.",
+        "goals": [
+          "Schwere und häufige Transporte erfasst",
+          "Geeignete Hilfsmittel oder andere Lieferorte beurteilt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Hilfsmittel am richtigen Ort erproben",
+        "detail": "Teste Wagen oder kleinere Liefergebinde unter realen Raumverhältnissen und weise Beschäftigte ein.",
+        "goals": [
+          "Geplante Transporthilfe erreichbar bereitgestellt",
+          "Transport mit tatsächlicher Lieferung praktisch geprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nutzung und Umwege kontrollieren",
+        "detail": "Beobachte die nächsten Lieferungen. Beseitige Hindernisse, die Mitarbeitende zum Tragen statt zum Rollen zwingen.",
+        "goals": [
+          "Stichprobe der Nutzung durchgeführt",
+          "Abstellort, Weg oder Liefervereinbarung angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000014": {
+    "title": "Greifhöhen in Küche, Bar und Lager verbessern",
+    "setting": "Küche, Lager, Bar",
+    "days": 28,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Häufige Griffe unter Kniehöhe oder über Schulterhöhe belasten den Körper.",
+    "metric": "Anzahl ungünstiger Griffe in derselben Aufgabe vor und nach der Umstellung.",
+    "milestones": [
+      {
+        "title": "Häufige Griffe kartieren",
+        "detail": "Beobachte Geschirr, Vorratsbehälter und Flaschen nach Häufigkeit und Gewicht. Nutze mehrere Mitarbeitende mit unterschiedlicher Körpergrösse.",
+        "goals": [
+          "Häufigste ungünstige Griffe je Station erfasst",
+          "Sicherer Platz für schwere und oft genutzte Güter vereinbart"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Lagerplätze mit dem Team ändern",
+        "detail": "Ordne oft gebrauchte Dinge näher an. Prüfe freie Wege, standsichere Aufbewahrung und betriebliche Hygienevorgaben.",
+        "goals": [
+          "Pilotstation umgeräumt und Lagerplätze gekennzeichnet",
+          "Neue Anordnung in einem vollen Service geprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Griffe nochmals beobachten",
+        "detail": "Wiederhole die Beobachtung in derselben Tätigkeit. Passe Plätze an, wenn Material im Alltag zurückwandert.",
+        "goals": [
+          "Ungünstige Griffe vor und nach der Anpassung gezählt",
+          "Dauerhafte Zuständigkeit für die Anordnung festgelegt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000015": {
+    "title": "Wiederholte Handarbeit beim Rüsten ergonomisch gestalten",
+    "setting": "Küche, Vorbereitung",
+    "days": 42,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Lange Rüstblöcke mit viel Kraftaufwand können Handgelenke und Unterarme belasten.",
+    "metric": "Handbelastungsdauer und Bewertung der Handhabung im selben Rüstablauf.",
+    "milestones": [
+      {
+        "title": "Rüstablauf beurteilen",
+        "detail": "Beobachte Schneiden, Schälen und Portionieren. Prüfe Zeitblöcke, Greifkraft, Werkzeugzustand und Arbeitsfläche.",
+        "goals": [
+          "Belastende Kombination aus Aufgabe und Werkzeug identifiziert",
+          "Geeignete Werkzeuge oder Hilfen fachlich beurteilt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Werkzeug und Ablauf erproben",
+        "detail": "Teste passende Griffe, intakte Werkzeuge und alternative Arbeitsteilung. Lass Hilfsmittel gemäss Herstellerangaben einweisen.",
+        "goals": [
+          "Werkzeug und Arbeitsplatz unter gleichen Bedingungen ausprobiert",
+          "Einweisung und sichere Reinigung geregelt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Belastung und sichere Nutzung kontrollieren",
+        "detail": "Vergleiche Dauer und Rückmeldung nach dem Pilot. Prüfe neben Entlastung auch unbeabsichtigte Nachteile in der Sicherheit.",
+        "goals": [
+          "Zeit und Handhabung vor und nach dem Pilot verglichen",
+          "Werkzeugwahl oder Rüstablauf verbindlich angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000016": {
+    "title": "Störlärm an Pass, Abwasch und im Gastraum senken",
+    "setting": "Küche, Abwasch, Service",
+    "days": 42,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Geschirr, Geräte und Musik erschweren Verständigung und können die Belastung erhöhen.",
+    "metric": "Rückfragen im Service und erlebte Störung; bei Verdacht auf hohen Lärm fachliche Messung.",
+    "milestones": [
+      {
+        "title": "Lärmquellen lokalisieren",
+        "detail": "Begehe den Betrieb bei Normalbetrieb und Spitze. Erfasse Situationen mit wiederholten Verständigungsproblemen.",
+        "goals": [
+          "Lärmquellen nach Ort und Zeitpunkt dokumentiert",
+          "Vorrangige Quelle und geeignete Prüfung ausgewählt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Lärm an der Quelle mindern",
+        "detail": "Teste leiseres Handling, Geräteeinstellung oder geeignete räumliche Abhilfe. Bei Bedarf Arbeitssicherheitsfachperson beiziehen.",
+        "goals": [
+          "Massnahme an der priorisierten Quelle umgesetzt",
+          "Verständigung und sichere Abläufe im Pilot beobachtet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Wirkung unter ähnlicher Auslastung prüfen",
+        "detail": "Vergleiche Rückfragen und Störung in ähnlichen Schichten. Beauftrage eine Fachmessung, wenn Fragen zur Exposition offen bleiben.",
+        "goals": [
+          "Vergleich der Verständigung dokumentiert",
+          "Nächste technische Massnahme oder Fachmessung entschieden"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000017": {
+    "title": "Gemeinsam genutzte Küchenstation beim Schichtstart einstellen",
+    "setting": "Küche, Abwasch",
+    "days": 21,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Geteilte Stationen werden oft für die vorherige Person eingerichtet übernommen.",
+    "metric": "Beobachtete Schichtstarts mit passender Einrichtung der Station.",
+    "milestones": [
+      {
+        "title": "Stationen mit Einstellbedarf finden",
+        "detail": "Beobachte Abstand zu Material, Arbeitshöhe und Beleuchtung an oft geteilten Plätzen. Erfasse typische Platzwechsel.",
+        "goals": [
+          "Zwei gemeinsame Stationen beurteilt",
+          "Einfache Einstellpunkte je Station festgehalten"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Kurzen Startcheck erproben",
+        "detail": "Markiere geeignete Anordnung von Boxen, Brettern und Hilfsmitteln. Ergänze den Check vor Arbeitsbeginn.",
+        "goals": [
+          "Einstellpunkte an der Station sichtbar",
+          "Umstellung bei einem tatsächlichen Schichtwechsel ausprobiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Check auf Akzeptanz prüfen",
+        "detail": "Beobachte, ob der Platz passend eingerichtet bleibt. Passe Hindernisse an, die sich durch Beschriftung allein nicht lösen lassen.",
+        "goals": [
+          "Stichprobe bei mehreren Starts erfolgt",
+          "Ergonomische Nachbesserung oder Standard festgelegt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000018": {
+    "title": "Kurze Führungsgespräche mit verbindlicher Rückmeldung",
+    "setting": "Küche, Service, Bar",
+    "days": 42,
+    "sources": [
+      "who",
+      "sector"
+    ],
+    "description": "Wenn Anliegen im laufenden Service untergehen, bleibt Unterstützung unklar.",
+    "metric": "Vereinbarte Schritte mit Rückmeldung und wiederkehrende offene Anliegen zählen.",
+    "milestones": [
+      {
+        "title": "Ruhiges Gesprächsfenster schaffen",
+        "detail": "Plane kurze Einzelgespräche ausserhalb hektischer Zeiten. Kläre, was vertraulich bleibt und wo das Team organisatorisch mitreden kann.",
+        "goals": [
+          "Ruhige Gesprächsfenster und Vertretung geplant",
+          "Fragen zu Arbeitsbedingungen und Unterstützung vereinbart"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Einen konkreten Schritt zusagen",
+        "detail": "Formuliere mit der Person eine arbeitsbezogene Änderung, eine Zuständigkeit und einen Rückmeldetermin.",
+        "goals": [
+          "Ein überprüfbarer Schritt je besprochenem Anliegen vereinbart",
+          "Rückmeldetermin im Dienst berücksichtigt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Zusagen und wiederkehrende Hindernisse prüfen",
+        "detail": "Prüfe die Rückmeldungen nach zwei Gesprächsrunden. Bearbeite wiederkehrende Organisationsthemen auf Betriebsebene ohne Personenbezug.",
+        "goals": [
+          "Fällige Zusagen überprüft",
+          "Ein strukturelles Anliegen zur Entscheidung an die Leitung gegeben"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000019": {
+    "title": "Eskalationsweg bei Überlast im Service festlegen",
+    "setting": "Küche, Service, Bar",
+    "days": 21,
+    "sources": [
+      "who",
+      "sector"
+    ],
+    "description": "Bei Überlast gehört die Entscheidung über Reservierungen, Menüumfang und Hilfe zur Schichtleitung.",
+    "metric": "Zeit bis zur Unterstützung und ungelöste Engpässe pro Pilotschicht.",
+    "milestones": [
+      {
+        "title": "Überlast-Signale vereinbaren",
+        "detail": "Kläre beobachtbare Auslöser wie einen blockierten Pass oder unbesetzte Station. Vereinfache die Meldung auf einen klaren Kontakt.",
+        "goals": [
+          "Zwei eindeutige Überlast-Signale definiert",
+          "Schichtleitung und Stellvertretung benannt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Reaktion in einer Spitze testen",
+        "detail": "Vereinbare Optionen wie Unterstützung, Stoppen zusätzlicher Bestellungen oder reduzierte Belegung. Spiele den Entscheid durch.",
+        "goals": [
+          "Zuständigkeit für mindestens zwei Reaktionen bestätigt",
+          "Eskalation in Übung oder Pilotschicht getestet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Reaktionszeit und Entlastung prüfen",
+        "detail": "Besprecht, ob Hilfe rechtzeitig kam und die Massnahme die Situation stabilisierte.",
+        "goals": [
+          "Zeit bis zur Reaktion festgehalten",
+          "Häufigstes Hindernis bei der Eskalation beseitigt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000020": {
+    "title": "Schichtleitungen auf gemeinsame Übergaben abstimmen",
+    "setting": "Küche, Service",
+    "days": 28,
+    "sources": [
+      "sector",
+      "who"
+    ],
+    "description": "Wechselnde Leitungen verlieren offene Entscheide zu Gruppen, Personal und Engpässen.",
+    "metric": "Übergaben mit vollständigem Leitungsentscheid und offene Zuständigkeiten zählen.",
+    "milestones": [
+      {
+        "title": "Übergabefehler analysieren",
+        "detail": "Sammle Beispiele für verlorene Entscheide und unklare Verantwortung zwischen Früh- und Spätdienst.",
+        "goals": [
+          "Wiederkehrende Leitungsfragen festgehalten",
+          "Zeit und verantwortliche Person für die Übergabe vereinbart"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Gemeinsames Übergabeformat erproben",
+        "detail": "Halte nur offene Entscheide, Zuständigkeit und Zeitpunkt fest. Nutze einen zugänglichen Ort ohne vertrauliche Personendaten.",
+        "goals": [
+          "Beide Schichtleitungen haben das Format benutzt",
+          "Mindestens eine offene Aufgabe nachvollziehbar übergeben"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Offene Entscheidungen kontrollieren",
+        "detail": "Prüfe nach zwei Wochen, welche Aufträge mangels Verantwortlichkeit liegen blieben. Passe das Format an.",
+        "goals": [
+          "Vergleich offener Aufträge vor und nach dem Test durchgeführt",
+          "Schlankes Übergabeformat bestätigt oder angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000021": {
+    "title": "Betriebsleitung prüft Arbeitsbelastung regelmässig",
+    "setting": "Gesamtbetrieb",
+    "days": 84,
+    "sources": [
+      "org",
+      "who"
+    ],
+    "description": "Wiederkehrende Engpässe brauchen Entscheide zu Personal, Ausstattung oder Angebot.",
+    "metric": "Umgesetzte Entscheide im Verhältnis zu fälligen Entscheiden und erneute Belastungsbeobachtung.",
+    "milestones": [
+      {
+        "title": "Datengrundlage festlegen",
+        "detail": "Wähle wenige Kennzahlen wie Pausenausfälle und Mehrarbeit je Serviceart. Beziehe Rückmeldungen von Küche und Service ein.",
+        "goals": [
+          "Kennzahlen und Datenschutzregeln festgelegt",
+          "Erster Termin und verantwortliche Leitung bestimmt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Einen strukturellen Entscheid umsetzen",
+        "detail": "Ordne die grössten Probleme nach Häufigkeit und Auswirkung. Entscheide über Ressourcen, Zuständigkeit und Termin für eine Änderung.",
+        "goals": [
+          "Eine organisatorische Änderung mit Mitteln freigegeben",
+          "Änderung im realen Betrieb eingeführt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Umsetzung und nächstes Quartal prüfen",
+        "detail": "Vergleiche Trend und Bericht aus beiden Teams. Lege den nächsten Termin und offene Entscheide schriftlich fest.",
+        "goals": [
+          "Erste Wirkung anhand der vereinbarten Daten geprüft",
+          "Quartalstermin und Folgemassnahmen verbindlich eingeplant"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000022": {
+    "title": "Neue Mitarbeitende mit Patin oder Pate einarbeiten",
+    "setting": "Küche, Service, Bar",
+    "days": 35,
+    "sources": [
+      "sector",
+      "kitchen"
+    ],
+    "description": "Neue Mitarbeitende und Aushilfen brauchen Orientierung für sichere Abläufe und Hilfe in Spitzen.",
+    "metric": "Erreichte Einarbeitungspunkte und bekannte Ansprechperson nach den ersten Diensten.",
+    "milestones": [
+      {
+        "title": "Einsatz und Bezugsperson planen",
+        "detail": "Ordne jeder neuen Person eine Begleitung pro Einsatzbereich zu. Plane Zeit vor der ersten Spitze und eine Stellvertretung.",
+        "goals": [
+          "Bezugsperson und Ersatz vor erstem Einsatz eingetragen",
+          "Aufgaben und Sicherheitsunterweisung für den ersten Dienst vorbereitet"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Aufgaben am Arbeitsplatz üben",
+        "detail": "Zeige Abläufe und lass sie unter Aufsicht wiederholen. Kläre, wann Hilfe geholt werden muss und welche Aufgaben Einweisung voraussetzen.",
+        "goals": [
+          "Kritische Aufgaben praktisch vorgeführt und geübt",
+          "Hilfe- und Meldewege am konkreten Arbeitsort gezeigt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Einarbeitung nach mehreren Diensten prüfen",
+        "detail": "Frage nach Unsicherheiten und beobachte die vereinbarten Abläufe. Ergänze die Einweisung dort, wo noch Lücken sichtbar sind.",
+        "goals": [
+          "Rückmeldung nach den ersten Diensten eingeholt",
+          "Offene Einarbeitungspunkte nachgeführt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000023": {
+    "title": "Küche und Service stimmen sich vor Öffnung kurz ab",
+    "setting": "Küche, Service",
+    "days": 21,
+    "sources": [
+      "sector",
+      "who"
+    ],
+    "description": "Unklare Informationen zu Belegung und Angebot führen während des Service zu unnötigen Rückfragen.",
+    "metric": "Durchgeführte Absprachen und fehlende Informationen je Service.",
+    "milestones": [
+      {
+        "title": "Drei Informationslücken identifizieren",
+        "detail": "Frage Küche und Service, welche fehlenden Angaben am häufigsten zu Reibung führen. Fokussiere auf wenige Punkte.",
+        "goals": [
+          "Häufigste Lücken aus beiden Teams erfasst",
+          "Zeitpunkt und Ort für Kurzabsprache festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Briefing vor der Öffnung testen",
+        "detail": "Besprecht Gruppen, Verfügbarkeiten und erwartete Engpässe in wenigen Minuten. Legt für offene Fragen Verantwortliche fest.",
+        "goals": [
+          "Kurzbriefing in mehreren Services durchgeführt",
+          "Offene Punkte mit Zuständigkeit übergeben"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nachfragen und Aufwand vergleichen",
+        "detail": "Zähle typische Informationslücken im Service. Passe Dauer und Inhalte an, wenn das Briefing zu lang wird.",
+        "goals": [
+          "Informationslücken mit Ausgangslage verglichen",
+          "Kurzformat beibehalten oder angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000024": {
+    "title": "Zuständigkeiten zwischen Küche, Service und Bar klären",
+    "setting": "Küche, Service, Bar",
+    "days": 35,
+    "sources": [
+      "sector",
+      "who"
+    ],
+    "description": "Schnittstellen bleiben unklar, wenn mehrere Personen denselben Auftrag annehmen oder niemand entscheidet.",
+    "metric": "Ungeklärte Übergaben und doppelt erledigte Aufgaben je Schicht.",
+    "milestones": [
+      {
+        "title": "Reibungspunkte sammeln",
+        "detail": "Sammle konkrete Fälle wie Gruppenänderung, Getränkereklamation oder Materialnachschub. Halte den Entscheidungspunkt fest.",
+        "goals": [
+          "Drei wiederkehrende Schnittstellen mit Beispielen benannt",
+          "Entscheidungen von blossen Informationsaufgaben getrennt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Rollen sichtbar zuordnen",
+        "detail": "Benenne je Aufgabe eine zuständige Rolle sowie Vertretung. Teste die Zuordnung bei einem Wechsel der Schichtbesetzung.",
+        "goals": [
+          "Zuständigkeit und Ersatz je Schnittstelle geklärt",
+          "Rollenzuordnung im Pilot zugänglich gemacht"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Übergabefehler erneut prüfen",
+        "detail": "Sammelt Fälle, in denen die Zuordnung offen blieb oder an der Realität vorbeiging. Passe nur die betroffenen Zuständigkeiten an.",
+        "goals": [
+          "Zahl ungeklärter Fälle in vergleichbaren Schichten geprüft",
+          "Zuständigkeiten mit Küche, Service und Bar angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000025": {
+    "title": "Vertrauliche Konfliktanlaufstelle für alle Schichten einrichten",
+    "setting": "Gesamtbetrieb",
+    "days": 28,
+    "sources": [
+      "who",
+      "seco"
+    ],
+    "description": "Kleine Teams und wechselnde Dienste erschweren vertrauliche Meldungen.",
+    "metric": "Bekanntheit des unabhängigen Zugangs per freiwilliger Rückmeldung oder anonymer Wissensfrage.",
+    "milestones": [
+      {
+        "title": "Unabhängigen und erreichbaren Zugang organisieren",
+        "detail": "Benenne eine interne oder externe Stelle und einen Ausweichkontakt bei Interessenkonflikten. Kläre Zuständigkeit, Erreichbarkeit und Grenzen der Vertraulichkeit.",
+        "goals": [
+          "Anlaufstelle und Ausweichkontakt zugesagt",
+          "Vertraulicher Meldeweg und Zugriff geregelt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Meldeweg in allen Schichten vorstellen",
+        "detail": "Teile neutrale Kontaktinformationen auch mit Aushilfen. Erkläre, wie Meldende Rückmeldung erhalten und wer Schutzmassnahmen organisiert.",
+        "goals": [
+          "Kontakt in Küche, Service und Abenddiensten zugänglich",
+          "Zugang mit fiktivem Fall ausprobiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Bekanntheit und Zugangshürden prüfen",
+        "detail": "Frage, ob Personen die Stelle finden. Verwende Meldungszahlen nicht als Erfolgsziel, da bessere Zugänge zu mehr Meldungen führen können.",
+        "goals": [
+          "Wissen zum Meldeweg geprüft",
+          "Mindestens eine erkannte Zugangshürde bearbeitet"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000026": {
+    "title": "Externe Teammediation bei festgefahrenen Konflikten organisieren",
+    "setting": "Küche und Service",
+    "days": 56,
+    "sources": [
+      "seco",
+      "who"
+    ],
+    "description": "Wiederkehrende Konflikte können Zusammenarbeit und Vertrauen beeinträchtigen.",
+    "metric": "Realisierte Arbeitsvereinbarungen anhand eines vereinbarten Folgetermins prüfen.",
+    "milestones": [
+      {
+        "title": "Eignung und Schutzbedarf klären",
+        "detail": "Kläre mit einer unabhängigen Fachstelle, ob freiwillige Mediation geeignet ist. Bei akuter Gefahr oder Belästigung den Schutz- und Meldeweg aktivieren.",
+        "goals": [
+          "Eignung und nötige Schutzmassnahmen fachlich geprüft",
+          "Teilnehmende und Vertraulichkeitsregeln geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Moderierte Gespräche führen",
+        "detail": "Plane bezahlte Teilnahme ausserhalb des Spitzenbetriebs. Formuliere konkrete Arbeitsvereinbarungen für die Zusammenarbeit.",
+        "goals": [
+          "Moderationstermin mit Vertretung im Betrieb durchgeführt",
+          "Überprüfbare Arbeitsvereinbarungen mit Termin festgehalten"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Vereinbarungen im Arbeitsalltag prüfen",
+        "detail": "Prüfe mit den Beteiligten, welche Abmachungen Bestand haben. Halte nur organisatorische Anpassungen im allgemeinen Tool fest.",
+        "goals": [
+          "Folgetermin mit Vereinbarungsprüfung durchgeführt",
+          "Nächste organisatorische Änderung und Zuständigkeit festgelegt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000027": {
+    "title": "Rückkehrgespräche nach längerer Absenz verlässlich führen",
+    "setting": "Gesamtbetrieb",
+    "days": 42,
+    "sources": [
+      "return",
+      "who"
+    ],
+    "description": "Unklare Erwartungen beim Wiedereinstieg erschweren die Anpassung der Arbeit.",
+    "metric": "Vereinbarte Rückkehrschritte und tatsächlich umgesetzte Anpassungen betriebsintern prüfen.",
+    "milestones": [
+      {
+        "title": "Zuständigkeit und Vertraulichkeit klären",
+        "detail": "Benenne eine Ansprechperson und kläre den Gesprächsrahmen. Konzentriere dich auf benötigte Anpassungen an der Arbeit.",
+        "goals": [
+          "Vertrauliche Zuständigkeit festgelegt",
+          "Leitfaden mit arbeitsbezogenen Fragen vorbereitet"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Rückkehrgespräch und Anpassung vereinbaren",
+        "detail": "Besprich die geeignete Schicht, Aufgaben und Unterstützung mit der betroffenen Person. Stimme dies bei Bedarf mit zuständigen Fachpersonen ab.",
+        "goals": [
+          "Konkrete Anpassungen und Folgetermin vereinbart",
+          "Nur notwendige Einsatzinformation an Schichtleitung weitergegeben"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Wiedereinstieg überprüfen",
+        "detail": "Prüfe am Folgetermin, ob Aufgaben und Arbeitszeit tragbar sind. Speichere im allgemeinen Thema nur Informationen über den Prozess.",
+        "goals": [
+          "Folgetermin durchgeführt und Anpassungen geprüft",
+          "Prozessverantwortung für offene Unterstützung geklärt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000028": {
+    "title": "Angepasste Aufgaben für stufenweise Rückkehr vorbereiten",
+    "setting": "Küche, Service, Administration",
+    "days": 56,
+    "sources": [
+      "return",
+      "who"
+    ],
+    "description": "Geeignete, konkret beschriebene Aufgaben erleichtern einen abgestimmten Wiedereinstieg.",
+    "metric": "Verfügbare angepasste Aufgaben und Umsetzung der vereinbarten Anpassungen.",
+    "milestones": [
+      {
+        "title": "Leichtere, umplanbare Aufgaben inventarisieren",
+        "detail": "Erfasse Anforderungen von Vorbereitung, Empfang, Reservation und Lager. Prüfe jede Option individuell auf Eignung.",
+        "goals": [
+          "Anpassbare Tätigkeiten mit Anforderungen beschrieben",
+          "Grenzen zu schwerem Tragen, Hitze und Zeitdruck berücksichtigt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Einsatzplan und Betreuung abstimmen",
+        "detail": "Vereinbare passende Aufgaben und Einsatzumfang mit betroffener Person und zuständigen Fachpersonen. Benenne eine feste Begleitung.",
+        "goals": [
+          "Stufen und Einsatzfenster nachvollziehbar vereinbart",
+          "Begleitung und Ersatz organisiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Belastung beim Wiedereinstieg nachführen",
+        "detail": "Prüfe in kurzen Abständen, ob Aufgaben passen. Ändere Umfang oder Tätigkeit bei Bedarf abgestimmt.",
+        "goals": [
+          "Erste Rückmeldung zu tatsächlichen Aufgaben eingeholt",
+          "Aufgabenliste und nächste Stufe abgestimmt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000029": {
+    "title": "Externe Wiedereingliederung mit dem Betrieb abstimmen",
+    "setting": "Gesamtbetrieb",
+    "days": 56,
+    "sources": [
+      "return",
+      "who"
+    ],
+    "description": "Ein Betrieb braucht bei komplexen Rückkehrsituationen eine klare Koordination.",
+    "metric": "Vereinbarte Koordinationstermine und umgesetzte arbeitsbezogene Anpassungen.",
+    "milestones": [
+      {
+        "title": "Kontakt und Auftrag klären",
+        "detail": "Klärt mit der betroffenen Person, wer eine Beratung anstossen soll und welche Fachstelle geeignet ist. Begrenze geteilte Informationen.",
+        "goals": [
+          "Kontaktweg und Einwilligung geklärt",
+          "Organisatorische Fragen an die Fachstelle formuliert"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Rückkehrschritte in den Schichtplan übersetzen",
+        "detail": "Plane mit zuständigen Stellen passende Aufgaben, Schichten und Unterstützung. Notiere konkrete Überprüfungsdaten.",
+        "goals": [
+          "Umsetzbarer Einsatzplan mit Verantwortlichen vereinbart",
+          "Unterstützung und Ablauf für Rückfragen geklärt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Koordination und Übergabe auswerten",
+        "detail": "Überprüfe vereinbarte Anpassungen und den Bedarf für weitere Termine. Halte nur notwendige organisatorische Daten getrennt fest.",
+        "goals": [
+          "Erster Koordinations-Check abgeschlossen",
+          "Offene Anpassungen und Folgekontakt festgelegt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000030": {
+    "title": "Bei längerer Absenz Aufgaben und Stellvertretung verteilen",
+    "setting": "Küche, Service, Leitung",
+    "days": 35,
+    "sources": [
+      "sector",
+      "org"
+    ],
+    "description": "Zusatzarbeit landet bei Schlüsselpersonen und kann weitere Engpässe verursachen.",
+    "metric": "Kritische Aufgaben mit Vertretung und zusätzliche Stunden je Schichtgruppe.",
+    "milestones": [
+      {
+        "title": "Unverzichtbare Aufgaben bestimmen",
+        "detail": "Erfasse Leitungsaufgaben, Warenbestellung und wichtige Routinen. Entscheide, was reduziert oder verschoben werden darf.",
+        "goals": [
+          "Kritische Aufgaben und verzichtbare Aufgaben getrennt",
+          "Zusatzaufwand pro Rolle abgeschätzt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Vertretung und Entlastung einplanen",
+        "detail": "Teile Aufgaben und Vertretung konkret zu. Reduziere bei Mehrarbeit gleichzeitig weniger dringende Tätigkeiten.",
+        "goals": [
+          "Übergabe und Zuständigkeit schriftlich festgehalten",
+          "Entlastete Aufgaben und Unterstützung für Stellvertretung geplant"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Zusatzlast im Betrieb prüfen",
+        "detail": "Vergleiche Überstunden und unbeaufsichtigte Aufgaben nach zwei Wochen. Passe Verteilung und Betriebsumfang bei Bedarf an.",
+        "goals": [
+          "Zusätzliche Stunden und offene Aufgaben geprüft",
+          "Verteilung oder Betriebslast angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000031": {
+    "title": "Unabhängige Beratung für Mitarbeitende zugänglich machen",
+    "setting": "Gesamtbetrieb",
+    "days": 42,
+    "sources": [
+      "who",
+      "seco"
+    ],
+    "description": "Wechselnde Arbeitszeiten und kleine Teams können die Nutzung von Unterstützung erschweren.",
+    "metric": "Bekanntheit, Öffnungszeiten und Erreichbarkeit des Angebots ohne Nutzungscodes pro Person.",
+    "milestones": [
+      {
+        "title": "Geeignetes Angebot auswählen",
+        "detail": "Prüfe Sprachen, Öffnungszeiten, Kosten und unabhängige Beratungsmöglichkeiten. Kläre, welche Daten der Betrieb erhält.",
+        "goals": [
+          "Geeignete Beratung mit Erreichbarkeit ausgewählt",
+          "Vertraulichkeit und Kostentragung geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Kontakt für alle Dienste verfügbar machen",
+        "detail": "Teile neutrale Kontaktangaben und Möglichkeiten zur Terminvereinbarung. Stelle die Unterlagen auch Aushilfen zur Verfügung.",
+        "goals": [
+          "Kontakt in allen relevanten Arbeitsbereichen verfügbar",
+          "Zugang für Spätdienst oder andere Sprachen geprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Zugangshürden zurückmelden",
+        "detail": "Frage anhand einer freiwilligen Wissensfrage nach dem Kontaktweg. Behebe Lücken bei Zeiten, Kosten oder Sprache.",
+        "goals": [
+          "Bekanntheit und Zugänglichkeit geprüft",
+          "Akute Zugangshürde an die zuständige Stelle weitergegeben"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "19864915-2e5e-4cb1-9c44-000000000032": {
+    "title": "Verlässliche, freiwillige Ansprechzeiten für Belastungen anbieten",
+    "setting": "Gesamtbetrieb",
+    "days": 28,
+    "sources": [
+      "who",
+      "seco"
+    ],
+    "description": "Kurze, erreichbare Termine können helfen, arbeitsbezogene Unterstützung früh zu klären.",
+    "metric": "Erreichbarkeit und bekannte Vertretung prüfen; Gesprächsinhalte vertraulich behandeln.",
+    "milestones": [
+      {
+        "title": "Angebot und Grenzen absprechen",
+        "detail": "Lege fest, wer bei arbeitsbezogenen Anliegen unterstützen kann und wann eine unabhängige Stelle sinnvoll ist.",
+        "goals": [
+          "Zuständigkeit und Eskalationsweg geklärt",
+          "Vertrauliche Zeiten für verschiedene Dienste geplant"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Ansprechzeiten praktisch organisieren",
+        "detail": "Ermögliche freiwillige Terminvereinbarung und einen geschützten Gesprächsort. Achte darauf, dass Mitarbeitende keinen persönlichen Grund im Dienstplan angeben müssen.",
+        "goals": [
+          "Neutraler Buchungsweg in Betrieb genommen",
+          "Gesprächsort und Vertretung verfügbar"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Verfügbarkeit überprüfen",
+        "detail": "Frage, ob Mitarbeitende den Zugang kennen und nutzen könnten. Vergleiche reale Erreichbarkeit mit den angekündigten Zeiten.",
+        "goals": [
+          "Kontaktweg in verschiedenen Schichten geprüft",
+          "Zeitfenster oder Stellvertretung angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000001": {
+    "title": "Verpasste Pausen im Service früh erkennen",
+    "setting": "Küche, Service",
+    "days": 14,
+    "sources": [
+      "pause",
+      "org"
+    ],
+    "description": "Geplante und effektiv genommene Pausen weichen bei Spitzen häufig voneinander ab.",
+    "metric": "Anzahl verpasster Pausen und häufigster Grund nach vergleichbaren Diensten.",
+    "milestones": [
+      {
+        "title": "Kurzen Pausenabgleich starten",
+        "detail": "Notiere bei Dienstende geplante und genommene Pausen auf Schichtebene. Kläre die anwendbaren Regeln und wer den Abgleich macht.",
+        "goals": [
+          "Ausgangswert für Mittag- und Abenddienste erfasst",
+          "Häufigster Ausfallgrund festgehalten"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Eine kleine Änderung testen",
+        "detail": "Reserviere ein besseres Zeitfenster oder stelle für den häufigsten Engpass eine Vertretung bereit.",
+        "goals": [
+          "Konkrete Änderung mit Schichtleitung getestet",
+          "Ersatzfenster bei Andrang ausprobiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nach zwei Wochen Bilanz ziehen",
+        "detail": "Vergleiche Pausenausfälle und prüfe mit dem Team, ob die Lösung auch bei Volllast funktioniert.",
+        "goals": [
+          "Pausenausfälle erneut gezählt",
+          "Bei verbleibenden Ausfällen umfangreichere Anpassung geplant"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000002": {
+    "title": "Kassen- und Reservationsplatz ergonomisch einrichten",
+    "setting": "Empfang, Service, Administration",
+    "days": 21,
+    "sources": [
+      "kitchen",
+      "bfs"
+    ],
+    "description": "Ein schlecht platzierter Bildschirm oder Drucker erzwingt ständiges Drehen, Beugen oder weite Griffe.",
+    "metric": "Wiederholte Fehlhaltungen bei Kasse oder Reservation vor und nach Anpassung beobachten.",
+    "milestones": [
+      {
+        "title": "Arbeitsplatz in Betrieb beobachten",
+        "detail": "Prüfe Bildschirm, Eingabe und Drucker während einer typischen Bezahl- oder Ankunftsphase. Sprich mit verschiedenen Nutzenden.",
+        "goals": [
+          "Ungünstige Haltungen und Griffe beobachtet",
+          "Zwei Prioritäten am Arbeitsplatz vereinbart"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Anordnung mit Nutzenden testen",
+        "detail": "Richte Bildschirm, Eingabe und Zubehör passend zum Ablauf ein. Achte auf freien Durchgang und passende Beleuchtung.",
+        "goals": [
+          "Neue Anordnung eingerichtet",
+          "Zwei unterschiedliche Nutzende haben sie erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Änderung im Spitzenbetrieb prüfen",
+        "detail": "Beobachte dieselben Tätigkeiten bei ähnlich hoher Auslastung. Passe Einstellung oder Aufbewahrung an.",
+        "goals": [
+          "Haltungen erneut beobachtet und verglichen",
+          "Dauerhafte Anordnung abgestimmt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000003": {
+    "title": "Ungestörte Vorbereitungszeit vor dem Service schützen",
+    "setting": "Küche, Service",
+    "days": 28,
+    "sources": [
+      "sector",
+      "org"
+    ],
+    "description": "Ständige Unterbrechungen erschweren konzentrierte Vorbereitung und erhöhen den Zeitdruck im folgenden Service.",
+    "metric": "Unterbrechungen und rechtzeitig abgeschlossene Kernaufgaben pro Vorbereitungsfenster.",
+    "milestones": [
+      {
+        "title": "Unterbrechungen in der Vorbereitung erfassen",
+        "detail": "Notiere Auslöser wie Telefon, Anlieferung oder ungeplante Zusatzbestellungen. Trenne dringende Anliegen von verschiebbaren.",
+        "goals": [
+          "Häufigste Unterbrechungsquelle ermittelt",
+          "Zeitfenster für konzentrierte Vorbereitung gewählt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Anfragen für ein Zeitfenster umleiten",
+        "detail": "Benenne eine Kontaktperson und verschiebe planbare Anfragen. Lege Ausnahmen fest, damit dringende Anliegen ankommen.",
+        "goals": [
+          "Kontaktrolle und Ausnahmen für Pilot geklärt",
+          "Vorbereitungsfenster über mehrere Schichten erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Vorbereitung und Erreichbarkeit auswerten",
+        "detail": "Vergleiche fertiggestellte Aufgaben und Unterbrechungen. Prüfe, ob sich der Aufwand auf eine einzige Person verschiebt.",
+        "goals": [
+          "Ausgangslage und Pilot verglichen",
+          "Zeitfenster, Vertretung oder Ausnahmeregel angepasst"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000004": {
+    "title": "Konflikte zwischen Küche und Service moderiert klären",
+    "setting": "Küche, Service",
+    "days": 35,
+    "sources": [
+      "seco",
+      "who"
+    ],
+    "description": "Wiederkehrende Reibungen beeinträchtigen Zusammenarbeit und lösen sich selten mitten im Service.",
+    "metric": "Umgesetzte Arbeitsvereinbarungen und wiederkehrende Reibungspunkte prüfen.",
+    "milestones": [
+      {
+        "title": "Konflikt mit sicheren Rahmenbedingungen eingrenzen",
+        "detail": "Sammle konkrete Arbeitssituationen ausserhalb der Servicezeit. Prüfe, ob Schutz, formelle Abklärung oder externe Hilfe nötig ist.",
+        "goals": [
+          "Konkrete Arbeitssituationen ohne Schuldzuweisungen benannt",
+          "Geeignete Moderation und Schutzweg geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Neue Zusammenarbeit vereinbaren",
+        "detail": "Lasst beide Seiten Erwartungen und konkrete Änderungen formulieren. Vereinbart Beobachtung, Zuständigkeit und Termin.",
+        "goals": [
+          "Mindestens eine überprüfbare Vereinbarung getroffen",
+          "Neue Absprache in einem realen Service erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Vereinbarung am Folgetermin überprüfen",
+        "detail": "Prüft, welche Situation sich gebessert hat und welche weiterhin Reibung erzeugt. Passt die Vereinbarung an.",
+        "goals": [
+          "Folgetermin durchgeführt",
+          "Geklärte und weiter offene Schnittstellen dokumentiert"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000005": {
+    "title": "Arbeitslast gemeinsam untersuchen und einen Engpass beheben",
+    "setting": "Gesamtbetrieb",
+    "days": 42,
+    "sources": [
+      "bfs",
+      "org",
+      "who"
+    ],
+    "description": "Zeitdruck ist häufig organisatorisch bedingt und wird von den Stationen unterschiedlich erlebt.",
+    "metric": "Einen gewählten Engpass vor und nach der organisatorischen Änderung beobachten.",
+    "milestones": [
+      {
+        "title": "Küche und Service separat und gemeinsam anhören",
+        "detail": "Sammelt typische Belastungsspitzen und verfügbare Hilfe. Nutzt Beispiele aus Alltag, Wochenende und Bankett.",
+        "goals": [
+          "Belastungsspitzen und Ressourcen aus beiden Bereichen erfasst",
+          "Ein Engpass mit klarer Ursache priorisiert"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Konkrete Abläufe ändern",
+        "detail": "Wählt für den Engpass eine organisatorische Änderung, etwa Staffelung, Mehrbesetzung oder vereinfachte Vorbereitung.",
+        "goals": [
+          "Verantwortung und Prüfmass vereinbart",
+          "Änderung in mindestens zwei vergleichbaren Services getestet"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Erlebte Entlastung prüfen",
+        "detail": "Vergleicht Prozessdaten und Rückmeldungen nach dem Test. Haltet fest, ob die Änderung bleibt oder angepasst wird.",
+        "goals": [
+          "Messung und Rückmeldungen gemeinsam besprochen",
+          "Entscheid zur Fortführung mit Termin getroffen"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000006": {
+    "title": "Ergonomie-Rundgang durch Küche, Lager und Abwasch durchführen",
+    "setting": "Küche, Lager, Abwasch",
+    "days": 35,
+    "sources": [
+      "bfs",
+      "kitchen"
+    ],
+    "description": "Unpassende Arbeitshöhen, Reichweiten und Transportwege bleiben im Alltag oft unbemerkt.",
+    "metric": "Korrigierte Belastungsstellen und beobachtete Nutzung der Änderungen.",
+    "milestones": [
+      {
+        "title": "Rundgang mit Beschäftigten durchführen",
+        "detail": "Beobachte Tragen, langes Stehen und Reichweiten unter typischer Auslastung. Halte Orte und Aufgaben ohne Personendaten fest.",
+        "goals": [
+          "Arbeitsplätze in allen drei Bereichen begangen",
+          "Die zwei wichtigsten Belastungsstellen priorisiert"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Zwei greifbare Verbesserungen erproben",
+        "detail": "Teste beispielsweise veränderte Lagerhöhe oder geeignete Transporthilfe. Prüfe freie Wege und hygienische Reinigung.",
+        "goals": [
+          "Zwei priorisierte Anpassungen erprobt",
+          "Nutzung und Reinigung mit Mitarbeitenden überprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nachkontrolle durchführen",
+        "detail": "Beobachte, wo die Anpassungen tatsächlich genutzt werden. Beziehe bei verbleibenden Belastungen Fachpersonen ein.",
+        "goals": [
+          "Nachkontrolle an beiden Stellen dokumentiert",
+          "Verbleibender Handlungsbedarf terminiert"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000007": {
+    "title": "Schichtleitungen im Umgang mit Belastung und Konflikten stärken",
+    "setting": "Küche, Service, Bar",
+    "days": 56,
+    "sources": [
+      "who",
+      "seco"
+    ],
+    "description": "Leitungen müssen unter Zeitdruck arbeitsbezogene Belastungen ansprechen und angemessen weiterleiten können.",
+    "metric": "Geübte Situationen und nachverfolgte organisatorische Zusagen der Schichtleitungen.",
+    "milestones": [
+      {
+        "title": "Lernziele aus echten Arbeitssituationen wählen",
+        "detail": "Sammle anonymisierte Beispiele zu Überlast, Fehlerdruck und Unterstützung. Definiere, wann an externe Fachstellen weitergeleitet wird.",
+        "goals": [
+          "Drei typische Führungssituationen ausgewählt",
+          "Hilfs- und Weiterleitungswege geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Kurze Gespräche praktisch üben",
+        "detail": "Übt mit Fachperson oder geschulter Leitung eine belastende Schicht, eine Beschwerde und eine konkrete organisatorische Zusage.",
+        "goals": [
+          "Rollenspiele mit beiden Schichtbereichen durchgeführt",
+          "Ein Verhalten für den nächsten Dienst vereinbart"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Anwendung und Rückmeldung prüfen",
+        "detail": "Besprecht praktische Erfahrungen und überprüft organisatorische Zusagen. Plant eine Auffrischung für neue Leitungen.",
+        "goals": [
+          "Zusage und praktische Anwendung überprüft",
+          "Auffrischung oder Unterstützung festgelegt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000008": {
+    "title": "Zimmerstunde, Schichtlänge und Planbarkeit im Pilot verbessern",
+    "setting": "Küche, Service",
+    "days": 70,
+    "sources": [
+      "schedule",
+      "gav",
+      "pause"
+    ],
+    "description": "Geteilte oder lang ausgedehnte Dienste erschweren Erholung und Freizeitorganisation.",
+    "metric": "Geteilte Dienste, tatsächliche Arbeitszeit und erlebte Planbarkeit vergleichen.",
+    "milestones": [
+      {
+        "title": "Bestehende Dienstmuster beurteilen",
+        "detail": "Erfasse geteilte Dienste, Pendelaufwand und Spitzenzeiten. Kläre mit dem Team und anhand der geltenden Vorgaben, welche Varianten machbar sind.",
+        "goals": [
+          "Belastende Dienstmuster und Teamwünsche erhoben",
+          "Zwei rechtskonforme Varianten auf Besetzung geprüft"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Alternative Schichten ausprobieren",
+        "detail": "Teste für ausgewählte Tage kompaktere Dienste oder versetzte Starts. Halte Abweichungen zwischen geplantem und tatsächlichem Dienst fest.",
+        "goals": [
+          "Pilotschichten mit neuer Variante durchgeführt",
+          "Arbeitszeiten und Pausen im Pilot erfasst"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Erholung und Servicebetrieb vergleichen",
+        "detail": "Vergleiche mit ähnlichen Schichten. Prüfe, ob einzelne Rollen stärkere Nachteile haben und entscheide über die Variante.",
+        "goals": [
+          "Dienstmuster und Planbarkeit verglichen",
+          "Folgeplan mit korrigierten Regeln entschieden"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000009": {
+    "title": "Stationsrollen für Spitzenzeiten eindeutig verteilen",
+    "setting": "Küche, Service, Bar",
+    "days": 35,
+    "sources": [
+      "sector",
+      "org"
+    ],
+    "description": "Unklare Rollen erhöhen in Spitzen Arbeitslast und lassen wichtige Nebenaufgaben liegen.",
+    "metric": "Unerledigte und doppelt erledigte Aufgaben während vergleichbarer Spitzen.",
+    "milestones": [
+      {
+        "title": "Unklare Aufgaben bei Spitzen identifizieren",
+        "detail": "Beobachte Pass, Tischbetreuung, Bar und Abräumen. Sammle Beispiele, in denen Aufgaben liegen bleiben.",
+        "goals": [
+          "Wiederkehrende Doppelarbeit oder Lücken dokumentiert",
+          "Schlüsselrollen für einen Pilottag gewählt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Stationsrollen am Dienstbeginn zuweisen",
+        "detail": "Benannte Rollen, Vertretung und Auslöser für gegenseitige Hilfe kurz besprechen.",
+        "goals": [
+          "Stationen und Vertretung im Pilot zugeteilt",
+          "Mindestens ein Wechsel bei hoher Auslastung erprobt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Arbeitsfluss nach dem Pilot überprüfen",
+        "detail": "Vergleiche unerledigte Aufgaben und frage nach unerwarteter Zusatzlast. Ändere die Rollenverteilung bei Bedarf.",
+        "goals": [
+          "Zahl der Lücken und Doppelarbeiten verglichen",
+          "Rollen und Hilferegeln verbindlich nachgeführt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000010": {
+    "title": "Komplexen Wiedereinstieg vertraulich koordinieren",
+    "setting": "Gesamtbetrieb",
+    "days": 56,
+    "sources": [
+      "return",
+      "who"
+    ],
+    "description": "Bei längeren Ausfällen sind klare, abgestimmte Arbeitsschritte und vertrauliche Kommunikation wichtig.",
+    "metric": "Fällige Koordinationsschritte und umgesetzte Arbeitsplatzanpassungen.",
+    "milestones": [
+      {
+        "title": "Fallverantwortung mit der Person klären",
+        "detail": "Bestimme eine betriebliche Ansprechperson und kläre, welche externen Stellen mit Einwilligung einbezogen werden.",
+        "goals": [
+          "Verantwortung und Einwilligung geklärt",
+          "Weitergabe von Informationen auf das Nötige begrenzt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Abgestimmten Pilotdienst planen",
+        "detail": "Plane passende Aufgaben, einen erreichbaren Kontakt und einen Folgetermin. Vermeide Diagnoseangaben im Dienstplan.",
+        "goals": [
+          "Arbeitsbezogener Einsatzplan vereinbart",
+          "Kontakt und Anpassungsweg für Pilotdienst organisiert"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Tragfähigkeit mit Beteiligten prüfen",
+        "detail": "Besprich, was im tatsächlichen Dienst funktioniert hat. Ergänze Anpassungen über die vertraulichen Koordinationswege.",
+        "goals": [
+          "Folgetermin mit Person und nötigen Beteiligten durchgeführt",
+          "Weitere Anpassungen und Zuständigkeiten vereinbart"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000011": {
+    "title": "Arbeitsmedizinische Beratung für wiederkehrende Belastungen einholen",
+    "setting": "Küche, Abwasch, Service",
+    "days": 56,
+    "sources": [
+      "kitchen",
+      "who"
+    ],
+    "description": "Wiederkehrende Beschwerden oder komplexe Expositionen benötigen betriebliche und fachliche Abklärung.",
+    "metric": "Fachlich empfohlene organisatorische oder technische Schritte und ihr Umsetzungsstand.",
+    "milestones": [
+      {
+        "title": "Arbeitsbezogenen Auftrag genauer fassen",
+        "detail": "Sammle Tätigkeiten, Zeiten und Bedingungen hinter der Belastung ohne persönliche Diagnosen. Kläre eine geeignete Fachstelle.",
+        "goals": [
+          "Fragestellung zu einer konkreten Tätigkeit formuliert",
+          "Fachstelle und zuständige betriebliche Person festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Begehung und priorisierte Abhilfe vereinbaren",
+        "detail": "Organisiere Einblick bei typischer Auslastung. Übersetze fachliche Empfehlungen in beschaffbare oder organisatorische Schritte.",
+        "goals": [
+          "Fachliche Beurteilung mit den nötigen Arbeitsinfos erfolgt",
+          "Priorisierte Abhilfe und Frist festgelegt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Empfehlungen nachhalten",
+        "detail": "Prüfe, welche Abhilfe übernommen wurde und was an der Arbeitsstelle tatsächlich besser funktioniert.",
+        "goals": [
+          "Erste Fach-Empfehlung umgesetzt oder begründet terminiert",
+          "Nachkontrolle am betroffenen Arbeitsplatz durchgeführt"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "39061621-3204-43ad-8c41-000000000012": {
+    "title": "Vertraulichen Zugang zu psychologischer Unterstützung ermöglichen",
+    "setting": "Gesamtbetrieb",
+    "days": 56,
+    "sources": [
+      "who",
+      "seco"
+    ],
+    "description": "Schichtzeiten, Sprache und Sorge um Vertraulichkeit können den Zugang zu Unterstützung erschweren.",
+    "metric": "Freiwillig erfasste Bekanntheit und praktische Erreichbarkeit geeigneter Angebote.",
+    "milestones": [
+      {
+        "title": "Angebot und Finanzierung klären",
+        "detail": "Wähle qualifizierte unabhängige Stellen mit erreichbaren Terminen. Kläre Abrechnung und welche Informationen der Betrieb erhält.",
+        "goals": [
+          "Angebot mit geeigneten Zeiten und Sprachen geprüft",
+          "Finanzierung und Vertraulichkeit schriftlich geklärt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Kontaktwege bereitstellen",
+        "detail": "Mache das freiwillige Angebot in allen Diensten zugänglich. Kläre separate Unterstützung bei dringendem Bedarf mit der Fachstelle.",
+        "goals": [
+          "Kontaktweg auch für Abend- und Wochenendteam zugänglich",
+          "Zugang und Kosten für Mitarbeitende verständlich erklärt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Zugang und strukturelle Belastung prüfen",
+        "detail": "Prüfe, ob der Zugang bekannt ist und ergänze bei Bedarf Termine. Bearbeite parallel die organisatorischen Ursachen betrieblicher Belastung.",
+        "goals": [
+          "Zugangshürde anhand freiwilliger Rückmeldung geprüft",
+          "Ein arbeitsorganisatorischer Belastungsfaktor separat bearbeitet"
+        ],
+        "fraction": 1
+      }
+    ]
+  },
+  "2f1a2e92-503c-4f5c-8512-000000000001": {
+    "title": "Ausrutschen an Pass, Abwasch und im Service verhindern",
+    "setting": "Küche, Abwasch, Service",
+    "days": 42,
+    "sources": [
+      "slip",
+      "kitchen"
+    ],
+    "description": "Nasse und fettige Böden gefährden Mitarbeitende besonders bei schnellen Wegen zwischen Küche und Gastraum.",
+    "metric": "Rutschstellen und Beinaheereignisse je vergleichbarer Schicht sowie Nutzung geeigneter Schuhe überprüfen.",
+    "milestones": [
+      {
+        "title": "Rutschstellen und Ursachen markieren",
+        "detail": "Begehe Wege während und nach dem Service. Erfasse Flüssigkeiten, Bodenübergänge, offene Abläufe und häufige Umwege.",
+        "goals": [
+          "Rutschstellen auf einem einfachen Plan markiert",
+          "Ursachen und sofortige Abhilfe je Risikostelle festgehalten"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Boden, Reinigung und Schuhwerk verbessern",
+        "detail": "Behebe Ursachen wie Leckagen oder fehlende Reinigungszuständigkeit. Stelle geeignetes rutschhemmendes Schuhwerk bereit und teste die Passform.",
+        "goals": [
+          "Boden- und Reinigungskorrekturen umgesetzt",
+          "Geeignetes Schuhwerk verfügbar und im Alltag geprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Rutschrisiko bei voller Auslastung erneut prüfen",
+        "detail": "Begehe dieselben Wege an vergleichbaren Tagen. Werte auch Beinaheereignisse aus und prüfe verbleibende bauliche Mängel.",
+        "goals": [
+          "Erneute Begehung und Nutzung des Schuhwerks dokumentiert",
+          "Verbleibende Risiken mit Termin und Zuständigkeit versehen"
+        ],
+        "fraction": 1
+      }
+    ],
+    "category": "ergonomie"
+  },
+  "2f1a2e92-503c-4f5c-8512-000000000002": {
+    "title": "Hitzebelastung an Herd, Abwasch und Terrasse senken",
+    "setting": "Küche, Abwasch, Terrasse",
+    "days": 42,
+    "sources": [
+      "bfs",
+      "heat",
+      "kitchen"
+    ],
+    "description": "Küchengeräte, Dampf und Sonneneinstrahlung können die Wärmebelastung erhöhen.",
+    "metric": "Wirksamkeit am selben Arbeitsplatz unter vergleichbarer Wärme und Auslastung mit passender Fachbeurteilung prüfen.",
+    "milestones": [
+      {
+        "title": "Hitzequellen und betroffene Zeiten erfassen",
+        "detail": "Begehe Küche und Terrasse in einer warmen Spitzenzeit. Prüfe Lüftung, Abzug, Wasserzugang und verfügbare Erholungsbereiche.",
+        "goals": [
+          "Hitzequellen und besonders belastete Arbeitsplätze erfasst",
+          "Passende Beurteilung und verantwortliche Person festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Technische und organisatorische Entlastung umsetzen",
+        "detail": "Priorisiere wirksame Lüftung, Abschirmung oder Schatten. Organisiere Trinken, geeignete Pausen und Anpassung des Einsatzes bei hoher Belastung.",
+        "goals": [
+          "Vorrangige technische Massnahme umgesetzt oder Fachauftrag ausgelöst",
+          "Pausen- und Einsatzregel für Hitze mit dem Team durchgespielt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Wärmebelastung erneut beurteilen",
+        "detail": "Prüfe vergleichbare Bedingungen. Hole bei weiterhin hoher oder unklarer Belastung arbeitsmedizinische oder arbeitshygienische Unterstützung.",
+        "goals": [
+          "Kontrolle unter vergleichbaren Bedingungen dokumentiert",
+          "Verbleibende Risiken und Zuständigkeit geklärt"
+        ],
+        "fraction": 1
+      }
+    ],
+    "category": "ergonomie"
+  },
+  "2f1a2e92-503c-4f5c-8512-000000000003": {
+    "title": "Bei aggressiven Gästen Unterstützung und Rückzug sichern",
+    "setting": "Service, Bar, Empfang",
+    "days": 35,
+    "sources": [
+      "seco",
+      "night",
+      "sector"
+    ],
+    "description": "Mitarbeitende im Gästekontakt können mit Beleidigungen, Drohungen und Eskalationen konfrontiert sein.",
+    "metric": "In Übungen prüfen, ob Hilfe und Rückzug schnell möglich sind; reale Fälle vertraulich nachbesprechen.",
+    "milestones": [
+      {
+        "title": "Risikodienste und Hilfekette bestimmen",
+        "detail": "Sammelt anonymisierte Situationen aus Abendservice, Bar und Schlussdienst. Klärt, wer sofort hilft und wie Betroffene sich in Sicherheit bringen.",
+        "goals": [
+          "Risikodienste und häufige Situationen erfasst",
+          "Hilfekette und Rückzugsort mit Schichtteams festgelegt"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Reaktion in einer sicheren Übung erproben",
+        "detail": "Übt Unterstützung rufen, Gästekontakt übergeben und sich zurückziehen. Klärt, wann externe Hilfe nötig ist.",
+        "goals": [
+          "Übung mit Service und Bar durchgeführt",
+          "Schichtvertretung und Alarmierung überprüft"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Nachbesprechung und Unterstützung absichern",
+        "detail": "Vereinbare zeitnahe vertrauliche Nachbesprechung nach Vorfällen. Prüfe, ob der Ablauf in verschiedenen Diensten funktioniert.",
+        "goals": [
+          "Unterstützung und Meldeweg nach Vorfällen bekannt",
+          "Erkannte Lücke bei Alarmierung oder Rückzug behoben"
+        ],
+        "fraction": 1
+      }
+    ],
+    "category": "konflikte"
+  },
+  "2f1a2e92-503c-4f5c-8512-000000000004": {
+    "title": "Sexuelle Belästigung durch Gäste oder im Team verhindern",
+    "setting": "Gesamtbetrieb",
+    "days": 42,
+    "sources": [
+      "harassment",
+      "night",
+      "sector"
+    ],
+    "description": "Gästekontakt und Abhängigkeiten im Team können Grenzverletzungen begünstigen und Meldungen erschweren.",
+    "metric": "Bekanntheit unabhängiger Meldewege sowie Reaktion auf Übungsfälle prüfen.",
+    "milestones": [
+      {
+        "title": "Schutzstandard und unabhängigen Kontakt festlegen",
+        "detail": "Kläre Regeln für Gäste und Mitarbeitende, eine vertrauliche Meldestelle und einen Ausweichkontakt. Bestimme Schutz und Reaktion nach Meldungen.",
+        "goals": [
+          "Unabhängiger Kontakt und Stellvertretung organisiert",
+          "Verfahren für Schutz und vertrauliche Bearbeitung festgehalten"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Vorgehen in allen Schichten üben",
+        "detail": "Besprich Beispiele aus Küche, Service und Abendbetrieb. Übt das Eingreifen der Schichtleitung und wie betroffene Personen Hilfe erhalten.",
+        "goals": [
+          "Ablauf mit Mitarbeitenden der relevanten Schichten geübt",
+          "Kontaktinformationen für Aushilfen ebenfalls zugänglich"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Zugang und Betriebspraxis prüfen",
+        "detail": "Prüfe mit fiktiven Fällen, ob Meldewege und Schutzmassnahmen funktionieren. Eine niedrigere Meldezahl ist kein Erfolgsnachweis.",
+        "goals": [
+          "Eine unabhängige Erreichbarkeitsprüfung durchgeführt",
+          "Erkannte Hürde bei Meldung oder Schutz beseitigt"
+        ],
+        "fraction": 1
+      }
+    ],
+    "category": "konflikte"
+  },
+  "2f1a2e92-503c-4f5c-8512-000000000005": {
+    "title": "Schnittverletzungen und Verbrennungen in der Küche vorbeugen",
+    "setting": "Küche, Abwasch",
+    "days": 35,
+    "sources": [
+      "kitchen",
+      "bfs"
+    ],
+    "description": "Messer, Schneidemaschinen, Dampf und heisse Flüssigkeiten erfordern sichere Arbeitsabläufe besonders bei Zeitdruck.",
+    "metric": "Priorisierte Gefährdungen und sichere Durchführung anhand praktischer Beobachtung prüfen.",
+    "milestones": [
+      {
+        "title": "Gefährdungen an den Stationen erfassen",
+        "detail": "Begehe Rüststation, Herd, Fritteuse und Abwasch. Prüfe Arbeitsmittel, Zuständigkeit und Herstellerangaben; unsichere Arbeitsmittel sichern lassen.",
+        "goals": [
+          "Schnitt- und Wärmegefahren je Station priorisiert",
+          "Akute Mängel gesichert und zuständiger Fachstelle gemeldet"
+        ],
+        "fraction": 0.2
+      },
+      {
+        "title": "Arbeitsplatz und Einweisung verbessern",
+        "detail": "Setze erforderliche technische Abhilfe um. Lass die sicheren Abläufe für eingesetzte Geräte durch eingewiesene Verantwortliche zeigen und üben.",
+        "goals": [
+          "Priorisierte Schutzmassnahmen umgesetzt oder beauftragt",
+          "Praktische Einweisung für relevante Schichten durchgeführt"
+        ],
+        "fraction": 0.65
+      },
+      {
+        "title": "Sichere Nutzung in ähnlichen Schichten beobachten",
+        "detail": "Prüfe im tatsächlichen Betrieb, ob die Abhilfe angewendet wird. Wiederhole die Kontrolle bei neuen Geräten oder veränderten Abläufen.",
+        "goals": [
+          "Anwendung an den priorisierten Stationen beobachtet",
+          "Verbleibende Mängel und Nachkontrolltermin festgehalten"
+        ],
+        "fraction": 1
+      }
+    ],
+    "category": "ergonomie"
+  }
+}

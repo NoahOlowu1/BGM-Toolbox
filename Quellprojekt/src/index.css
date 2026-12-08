@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gantt-label: clamp(10.5rem, 26vw, 17rem);
+}
+
+@media print {
+  header,
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  .dashboard-layout > :not(#dashboard-zeitplan) {
+    display: none !important;
+  }
+  #dashboard-zeitplan .gantt-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  #dashboard-zeitplan .gantt-grid {
+    min-width: 0 !important;
+  }
+  #dashboard-zeitplan {
+    --gantt-label: 9rem;
+    print-color-adjust: exact;
+  }
+  body,
+  main {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+:where(button,summary,a):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  button, summary {
+    min-height: 40px;
+  }
+  select, input, textarea {
+    font-size: 16px;
+  }
+}
