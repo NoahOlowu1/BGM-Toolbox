@@ -1,0 +1,2 @@
+[functions.user-admin]
+verify_jwt = true
