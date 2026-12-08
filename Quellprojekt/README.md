@@ -31,7 +31,7 @@ Der Desktop-Build nutzt dieselben Supabase-Konfigurationen wie die Web-App. Die 
 
 ## Signierte App-Updates
 
-Tauri prüft Updates über GitHub Releases. Die erste updater-fähige Installation muss einmal manuell erfolgen; danach kann die App signierte Updates über «Updates» suchen und installieren. Die Konfiguration verwendet `v0.2.0` als nächste Version, damit sie neuer als der zuvor erstellte `0.1.0`-Installer ist.
+Tauri prüft Updates über GitHub Releases. Die erste updater-fähige Installation muss einmal manuell erfolgen; danach kann die App signierte Updates über «Updates» suchen und installieren. Der nächste Release ist `v0.3.0` und enthält die Benutzer- und Rollenverwaltung. Er ist als Update für die veröffentlichte Version `v0.2.0` vorgesehen.
 
 Vor dem ersten Release:
 
