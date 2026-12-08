@@ -1,0 +1,32 @@
+BGM-TOOLBOX · GASTRONOMIE
+
+ZIP vollständig entpacken und BGM-Toolbox-starten.html im Browser öffnen.
+Die Offline-Demo startet als HR/BGM im Dashboard. Verwende Testdaten.
+Unter «Demo-Einstellungen» kannst du vorhandene JSON-Backups laden.
+
+1. In «Bibliothek» nach Küche, Service, Schichten oder einer Belastung suchen.
+   Jede Vorlage zeigt die Meilensteine und die verwendeten Quellen.
+2. Eine Vorlage als Thema starten, den Entscheid erfassen und die Massnahme
+   planen. Für den Offline-Test funktioniert der Demo-Schnelltest weiterhin.
+3. In der Themenansicht die Meilensteine ausklappen. Jeder enthält konkrete
+   Handlungshinweise und zwei abhakbare Zwischenziele. Die Fälligkeit richtet
+   sich nach Start und Ende des Plans. Bei Bedarf Zusatzschritte ergänzen.
+4. Bei laufenden Bestandsmassnahmen kann HR die Meilensteine übernehmen.
+   Vorhandene Schritte und Häkchen bleiben erhalten.
+5. Wirkungsmessung durchführen und alle Pflichtziele abhaken, um die
+   Massnahme abzuschliessen. Der Kalenderexport enthält die Meilensteine.
+
+Die fachliche Grundlage findest du in QUELLEN.md und direkt in den Vorlagen.
+
+Die Geschäftsleitung sieht das Dashboard lesend. Führungskräfte sehen ihre
+Teams. Während eine Massnahme eingefroren ist, ist sie im Mitarbeitendenportal
+ausgeblendet. Bestehende Massnahmen sind in «Themen» und im Dashboard sichtbar.
+
+ONLINEBETRIEB UND BUILD
+Die Supabase-Migrationen bis einschliesslich 025 anwenden. Für die Offline-Datei
+die Supabase-Buildvariablen leer lassen und im Ordner Quellprojekt ausführen:
+  npm ci
+  npm run typecheck
+  npm run lint
+  npm run build
+  node scripts/standalone.mjs ../BGM-Toolbox-starten.html

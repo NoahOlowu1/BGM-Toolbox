@@ -1,0 +1,66 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Quellprojekt/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        working-directory: Quellprojekt
+        run: npm ci
+
+      - name: Check frontend
+        working-directory: Quellprojekt
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Validate release settings
+        shell: pwsh
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:VITE_SUPABASE_URL)) { throw "Set the VITE_SUPABASE_URL repository variable." }
+          if ([string]::IsNullOrWhiteSpace($env:VITE_SUPABASE_ANON_KEY)) { throw "Set the VITE_SUPABASE_ANON_KEY repository variable." }
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) { throw "Set the TAURI_SIGNING_PRIVATE_KEY repository secret." }
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD)) { throw "Set the TAURI_SIGNING_PRIVATE_KEY_PASSWORD repository secret." }
+          $config = Get-Content "Quellprojekt\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json
+          if ([string]::IsNullOrWhiteSpace($config.plugins.updater.pubkey)) { throw "Set plugins.updater.pubkey in tauri.conf.json." }
+          if (-not $config.bundle.createUpdaterArtifacts) { throw "Enable bundle.createUpdaterArtifacts in tauri.conf.json." }
+          if ($env:GITHUB_REF_NAME -ne "v$($config.version)") { throw "The pushed tag must match the Tauri app version." }
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        with:
+          projectPath: Quellprojekt
+          tagName: v__VERSION__
+          releaseName: BGM-Toolbox v__VERSION__
+          releaseBody: "Installationsdatei und signierte Update-Pakete für Windows."
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true

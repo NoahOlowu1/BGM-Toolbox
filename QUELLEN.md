@@ -1,0 +1,21 @@
+# Arbeitsbedingungen und Massnahmen in Restaurants
+
+Die Bibliothek umfasst 49 Gastronomie-Vorlagen mit je drei Meilensteinen und sechs abhakbaren Zwischenzielen. Die vorgeschlagenen Laufzeiten sind Pilotzeiträume. Die Ziele beschreiben beobachtbare Ergebnisse im Betrieb. Die Frage nach der Wirkung wird separat mit Prozessdaten, Arbeitsplatzbeobachtungen oder freiwilligen Rückmeldungen geprüft.
+
+## Wo häufig Handlungsbedarf besteht
+
+Die Schweizerische Gesundheitsbefragung 2022 weist im Gastgewerbe bei **69 %** mindestens drei körperliche Risiken und bei **67 %** mindestens drei psychosoziale Risikotypen aus. Besonders häufig waren repetitive Bewegungen, langes Stehen, Tragen, Zeitdruck und hohe psychologische Arbeitsanforderungen. Die Zahlen beruhen auf Selbstangaben und umfassen die gesamte Branche. [BFS, Schweizerische Gesundheitsbefragung, Grafik G7](https://dam-api.bfs.admin.ch/hub/api/dam/assets/31866442/master#page=8)
+
+Die internationale Übersicht zu Personal in Gastronomie und Bars bündelt 26 Studien, überwiegend Querschnittsstudien. Sie dient als Grundlage für die Auswahl der Themen. [Grimmond et al., 2024](https://doi.org/10.1002/ajim.23620)
+
+## Was zur Wirkung vorliegt
+
+| Ansatz | Befund und Übertragbarkeit |
+|---|---|
+| Dienstpläne früh und verbindlich bekannt geben | Eine quasi-experimentelle Auswertung in Seattle fand nach Einführung einer Regelung für grosse Handels- und Gastronomiebetriebe Verbesserungen bei Planbarkeit, Schlafqualität und subjektivem Wohlbefinden. Die Studie zeigte keinen messbaren Effekt auf psychische Belastung im engeren Sinn. [Harknett et al., 2021](https://doi.org/10.1073/pnas.2107828118) |
+| Rutschhemmende Schuhe bereitstellen | In einer cluster-randomisierten Studie in US-Schulküchen gingen Versicherungsfälle nach Ausrutschen in der Gruppe mit kostenlos abgegebenen rutschhemmenden Schuhen von 3,54 auf 1,18 je 10’000 Arbeitsmonate zurück. Für Restaurants wird Schuhwerk zusammen mit sicheren Böden und Reinigung betrachtet. [Bell et al., 2019](https://stacks.cdc.gov/view/cdc/216658) · [EKAS und Suva](https://www.ekas.admin.ch/fileadmin/Dokumente/Unfall_kein_Zufall/06209_d.pdf) |
+| Arbeitszeit und Arbeitsorganisation mit dem Team verbessern | Eine Übersicht über mehrere Branchen fand die konsistentesten Ergebnisse für Arbeitszeitgestaltung und moderate Evidenz für mehr Einfluss auf Aufgaben und Arbeitsabläufe. Die WHO bewertet die Sicherheit der Evidenz für breit gefasste betriebliche Interventionen zur psychischen Gesundheit als sehr niedrig und formuliert eine bedingte Empfehlung. [Aust et al., 2023](https://doi.org/10.5271/sjweh.4097) · [WHO-Leitlinie](https://www.who.int/publications-detail-redirect/9789240053052) |
+| Aufgaben beim Wiedereinstieg anpassen | Eine Cochrane-Übersicht fand Vorteile für die Rückkehr vor allem bei Muskel-Skelett-Beschwerden. Die Wirksamkeit hängt unter anderem vom Grund der Absenz ab. [Cochrane](https://www.cochrane.org/evidence/CD006955_changes-workplace-preventing-disability-workers-sick-leave) |
+| Hitze, Belästigung und aggressive Gästesituationen bearbeiten | Die Vorlagen verwenden Schweizer Empfehlungen für Gefährdungsbeurteilung, technische Abhilfe, Meldewege, Schutz und betriebliche Übungen. Die Ergebnisse werden vor Ort anhand konkreter Situationen geprüft. [SECO zu Klima](https://www.seco.admin.ch/de/klima) · [Eidgenössisches Büro für die Gleichstellung](https://www.ebg.admin.ch/de/sexuelle-belastigung-am-arbeitsplatz-verhindern) · [Werkzeugkoffer der Stadt Zürich](https://www.stadt-zuerich.ch/content/dam/web/de/lebenslagen/unterstuetzung-und-beratung/dokumente/gleichstellung/zuerich-schaut-hin/nachtleben/zuerich-schaut-hin-werkzeugkoffer-praevention-fuer-gastrobetriebe.pdf) |
+
+Für die Umsetzung in der Schweiz helfen die [Arbeitsplan- und Zeiterfassungsvorgaben im L-GAV](https://l-gav.ch/vertrag-aktuell/iv-arbeitszeit-und-freizeit/art-21-arbeitsplan-/-arbeitszeiterfassung-/-arbeitszeitkontrolle), die [SECO-Hinweise zu psychosozialen Risiken](https://www.seco.admin.ch/de/psy-at-work) und die [EKAS-Checkliste Küche](https://www.suva.ch/de-ch/download/checklisten/kueche--ekas/kueche--ekas--6802.D). Welche Vorgaben gelten und welche Abhilfe geeignet ist, klärt der jeweilige Betrieb.

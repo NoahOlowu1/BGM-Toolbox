@@ -1,0 +1,338 @@
+[
+  {
+    "id": "39061621-3204-43ad-8c41-000000000001",
+    "title": "Kurz-Pausen-Check im Team",
+    "description": "Verbindliche 10-Minuten-Pausen am Vormittag einführen. Team einigt sich im Weekly darauf, HR hakt einmal im Monat nach.",
+    "level": "quick_win",
+    "category": "arbeitslast",
+    "effort_time": "2 Std./Monat",
+    "effort_cost": "keine",
+    "effort_responsibility": "Teamleitung",
+    "success_metric": "Pausen-Befragung nach 4 Wochen",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Pausen-Befragung nach 4 Wochen",
+      "outcome": "Mitarbeitende, die Pausen tatsächlich wahrnehmen können (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 2,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000002",
+    "title": "Bildschirmarbeitsplatz-Check",
+    "description": "Selbsttest mit Ergonomie-Checkliste (Bildschirmhöhe, Stuhl, Beleuchtung) – 15 Minuten pro Person, Anleitung liegt bei.",
+    "level": "quick_win",
+    "category": "ergonomie",
+    "effort_time": "15 Min./Person",
+    "effort_cost": "keine",
+    "effort_responsibility": "Jede Person",
+    "success_metric": "Anzahl abgeschlossener Checklisten",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Anzahl abgeschlossener Checklisten",
+      "outcome": "Mitarbeitende, die ihre Arbeitsplatzeinstellung als passend bewerten (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 4,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000003",
+    "title": "Meetingfreie Fokuszeit",
+    "description": "Täglich 2 Stunden ohne interne Meetings (z. B. 9-11 Uhr). Kalender-Regel wird auf Organisationsebene gesetzt.",
+    "level": "quick_win",
+    "category": "arbeitszeit",
+    "effort_time": "1 Std. Einrichtung",
+    "effort_cost": "keine",
+    "effort_responsibility": "HR / Office Management",
+    "success_metric": "Anzahl Meetings in Fokuszeit",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Anzahl Meetings in Fokuszeit",
+      "outcome": "Befragte mit ausreichend ungestörter Arbeitszeit (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 1,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000004",
+    "title": "Konflikt-Besprechung mit Moderation",
+    "description": "Bei anhaltendem Konflikt im Team eine moderierte Session mit neutraler Moderation durchführen.",
+    "level": "team",
+    "category": "konflikte",
+    "effort_time": "Halber Tag",
+    "effort_cost": "CHF 1'500-3'000",
+    "effort_responsibility": "HR + Teamleitung",
+    "success_metric": "Team-Klima-Befragung nach 8 Wochen",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Team-Klima-Befragung nach 8 Wochen",
+      "outcome": "Befragte mit verbesserter Zusammenarbeit (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 4,
+      "external": 1500,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000005",
+    "title": "Team-Workshop Arbeitsbelastung",
+    "description": "Halbtägiger Workshop: Team sammelt Belastungsfaktoren und definiert 2-3 eigene Massnahmen mit Verantwortlichkeit.",
+    "level": "team",
+    "category": "arbeitslast",
+    "effort_time": "Halber Tag + 2 Std. Prep",
+    "effort_cost": "CHF 800-2'000",
+    "effort_responsibility": "Teamleitung",
+    "success_metric": "Umgesetzte Eigenmassnahmen nach 12 Wochen",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Umgesetzte Eigenmassnahmen nach 12 Wochen",
+      "outcome": "Befragte mit bewältigbarer Arbeitsmenge (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 6,
+      "external": 800,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000006",
+    "title": "Ergonomie-Tag",
+    "description": "Halber Tag mit praktischen Übungen (Rücken, Augen, Bewegung) plus individuelle Platzkorrektur durch Fachperson.",
+    "level": "team",
+    "category": "ergonomie",
+    "effort_time": "Halber Tag",
+    "effort_cost": "CHF 1'200-2'500",
+    "effort_responsibility": "HR",
+    "success_metric": "Anzahl umgesetzter Platzkorrekturen",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Anzahl umgesetzter Platzkorrekturen",
+      "outcome": "Mitarbeitende mit passender Arbeitsplatzeinstellung (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 5,
+      "external": 1200,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000007",
+    "title": "Führungskräfte-Coaching",
+    "description": "4-6 Einzelcoachings für Führungskräfte mit Fokus auf Mitarbeitenden-Gespräche, Konfliktlösung und Ressourcen-Verteilung.",
+    "level": "strukturell",
+    "category": "fuehrung",
+    "effort_time": "6 Std. über 3 Monate",
+    "effort_cost": "CHF 4'000-8'000",
+    "effort_responsibility": "Geschäftsleitung",
+    "success_metric": "Feedback der Mitarbeitenden vor/nach",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Feedback der Mitarbeitenden vor/nach",
+      "outcome": "Befragte, die Rückmeldungen als hilfreich bewerten (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 6,
+      "external": 4000,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000008",
+    "title": "Arbeitszeit-Modelle prüfen",
+    "description": "Analyse der bisherigen Arbeitszeiten und Einführung flexibler Modelle (Gleitzeit, verkürzte Freitage nach Belastungsspitzen).",
+    "level": "strukturell",
+    "category": "arbeitszeit",
+    "effort_time": "Projekt über 2-3 Monate",
+    "effort_cost": "intern",
+    "effort_responsibility": "HR + Geschäftsleitung",
+    "success_metric": "Absenzquote im Vergleichszeitraum",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Absenzquote im Vergleichszeitraum",
+      "outcome": "Mitarbeitende mit als planbar erlebter Arbeitszeit (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 20,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000009",
+    "title": "Rollen- und Zuständigkeits-Clearing",
+    "description": "Workshop-Serie zur Klärung von Überschneidungen und Leerstellen in Verantwortlichkeiten – häufige Ursache für Dauerbelastung.",
+    "level": "strukturell",
+    "category": "arbeitslast",
+    "effort_time": "3 Halbtagssessions",
+    "effort_cost": "intern + Moderation",
+    "effort_responsibility": "Geschäftsleitung",
+    "success_metric": "Anzahl offener Zuständigkeiten nach Serie",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Anzahl offener Zuständigkeiten nach Serie",
+      "outcome": "Befragte mit klaren Zuständigkeiten (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 12,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000010",
+    "title": "Case-Management Einzelhilfe",
+    "description": "Individuelle Fallführung für Personen mit langer Absenz: Rückkehrplan in Etappen, regelmässiger Kontakt, Arbeitsanpassung.",
+    "level": "extern",
+    "category": "privat",
+    "effort_time": "Laufend, fallbezogen",
+    "effort_cost": "CHF 100-180/Std.",
+    "effort_responsibility": "Externes Case Management + HR",
+    "success_metric": "Wiedereingliederung nach Plan",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Wiedereingliederung nach Plan",
+      "outcome": "Vereinbarte Rückkehrschritte fristgerecht umgesetzt (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 5,
+      "external": 0,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000011",
+    "title": "Betriebsärztliche Beratung",
+    "description": "Einbindung einer Fachstelle für arbeitsmedizinische Beratung bei anhaltenden Belastungen oder Wiedereingliederung.",
+    "level": "extern",
+    "category": "allgemein",
+    "effort_time": "Nach Bedarf",
+    "effort_cost": "CHF 300-600/Tag",
+    "effort_responsibility": "HR",
+    "success_metric": "Anzahl umgesetzter Empfehlungen",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Anzahl umgesetzter Empfehlungen",
+      "outcome": "Vereinbarte Arbeitsplatzanpassungen fristgerecht umgesetzt (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 4,
+      "external": 300,
+      "recurring": 0
+    }
+  },
+  {
+    "id": "39061621-3204-43ad-8c41-000000000012",
+    "title": "Psychotherapie-Sprechstunde als Benefit",
+    "description": "Kurzfristige, kostenlose Erstgespräche bei einem externen Partner – niederschwellig, vertraulich, auf Wunsch anonym.",
+    "level": "extern",
+    "category": "privat",
+    "effort_time": "Laufend",
+    "effort_cost": "CHF 50-90/Person/Jahr",
+    "effort_responsibility": "HR",
+    "success_metric": "Inanspruchnahme (aggregiert)",
+    "design": {
+      "setting": "Alle Branchen",
+      "steps": [
+        "Ausgangslage und Zuständigkeit klären",
+        "Massnahme im betroffenen Bereich umsetzen",
+        "Messung mit dem Bereich auswerten"
+      ],
+      "delivery": "Inanspruchnahme (aggregiert)",
+      "outcome": "Befragte, die den vertraulichen Beratungszugang kennen (%)",
+      "unit": "%",
+      "source": "Aggregierte Prozessdaten oder Team-Befragung",
+      "interval": "Monatlich",
+      "target": 75,
+      "hours": 6,
+      "external": 0,
+      "recurring": 0
+    }
+  }
+]
