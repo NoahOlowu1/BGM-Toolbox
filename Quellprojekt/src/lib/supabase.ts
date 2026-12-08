@@ -9,6 +9,7 @@ export const supabase = createClient(supabaseUrl || 'https://demo.invalid', supa
 });
 
 export type Role = 'mitarbeitend' | 'hr' | 'fuehrung' | 'admin' | 'geschaeftsleitung';
+export type PermissionKey = 'users.manage' | 'roles.manage' | 'audit.read';
 
 export interface AppUser {
   id: string;
@@ -16,6 +17,11 @@ export interface AppUser {
   role: Role;
   team: string;
   email: string | null;
+  app_role_key: string;
+  position_title: string | null;
+  department: string | null;
+  must_change_password: boolean;
+  app_role_label?: string;
 }
 
 export const CATEGORIES = [

@@ -18,6 +18,8 @@ import { Demo } from '@/planning/Demo';
 import { PollResponse } from '@/planning/PollResponse';
 import { onlineSurveys } from '@/staff/surveys';
 import { SurveyResults } from '@/staff/SurveyResults';
+import { PasswordChangePage } from '@/pages/PasswordChangePage';
+import { UserManagementPage } from '@/pages/UserManagementPage';
 
 import { Catalog } from '@/planning/MeasureCatalog';
 import { loadMeasures } from '@/planning/online';
@@ -25,25 +27,26 @@ import type { Measure } from '@/planning/catalog';
 import { allTeams } from '@/cases/model';
 
 function AuthenticatedApp() {
-  const {profile}=useAuth();
+  const {profile,hasPermission,signOut}=useAuth();
   const role=profile?.role??'mitarbeitend';
   const staff=useMemo(()=>onlineStaff(role),[role]);
   const hr=role==='hr';
-  const [view,setView]=useState<View>(role==='fuehrung'?'cases':'dashboard');
+  const [view,setView]=useState<View>(()=>role==='mitarbeitend'&&hasPermission('users.manage')?'portal':hasPermission('users.manage')?'users':role==='fuehrung'?'cases':'dashboard');
   const [seed,setSeed]=useState<CaseSeed|null>(null);
   const [selectedCaseId,setSelectedCaseId]=useState<string|null>(null);
   const [fromDashboard,setFromDashboard]=useState(false);
   const [measures,setMeasures]=useState<Measure[]>([]);
   const [error,setError]=useState('');
   useEffect(()=>{
-    if(!hr)return;
+    if(!hr||profile?.must_change_password)return;
     let active=true;
     loadMeasures().then(rows=>{if(active)setMeasures(rows);}).catch(e=>{if(active)setError(e.message);});
     return ()=>{active=false;};
-  },[hr]);
-  if(!profile)return <p className="p-5">Ihr Konto ist noch nicht vollständig eingerichtet.</p>;
-  if(role==='mitarbeitend')return <AppShell><StaffPortal person={profile} store={staff} surveys={onlineSurveys} cases={onlineCases}/></AppShell>;
-  const active=role==='admin'?'audit':view;
+  },[hr,profile?.must_change_password]);
+  if(!profile)return <div className="p-5"><p>Ihr Konto ist noch nicht vollständig eingerichtet.</p><button className="mt-2 underline" onClick={signOut}>Abmelden</button></div>;
+  if(profile.must_change_password)return <PasswordChangePage/>;
+  if(role==='mitarbeitend'&&!hasPermission('users.manage'))return <AppShell><StaffPortal person={profile} store={staff} surveys={onlineSurveys} cases={onlineCases}/></AppShell>;
+  const active=view;
   function navigate(next:View) {
     setSeed(null);setSelectedCaseId(null);setFromDashboard(false);setView(next);
     window.scrollTo(0,0);
@@ -65,12 +68,14 @@ function AuthenticatedApp() {
       onNewCase={()=>launch({key:crypto.randomUUID(),category:'allgemein',title:'',problem:'',team:allTeams},true)} onOpenFeedback={hr?()=>navigate('feedback'):undefined}/>}
     {active==='cases' && <CasesPage key={selectedCaseId??seed?.key??'list'} store={onlineCases} staff={staff} seed={seed} measures={measures} role={role}
       initialCaseId={selectedCaseId} onBackToDashboard={fromDashboard?()=>navigate('dashboard'):undefined}/>}
+    {active==='portal' && role==='mitarbeitend' && <StaffPortal person={profile} store={staff} surveys={onlineSurveys} cases={onlineCases}/>}
     {active==='absences' && hr && <HRAbsencesPage store={staff}/>}
     {active==='complaints' && hr && <Complaints store={staff} hr/>}
     {active==='surveys' && hr && <><ResponsesTabs tab="surveys" onSelect={navigate}/><SurveyResults cases={onlineCases} legacy={onlineSurveys} onOpenCase={detail}/></>}
     {active==='feedback' && hr && <><ResponsesTabs tab="feedback" onSelect={navigate}/><FeedbackInboxPage/></>}
     {active==='measures' && hr && <Catalog measures={measures} onPlan={openMeasureCase}/>}
-    {active==='audit' && (hr || role==='admin') && <AuditLogPage/>}
+    {active==='audit' && hasPermission('audit.read') && <AuditLogPage/>}
+    {active==='users' && hasPermission('users.manage') && <UserManagementPage/>}
   </AppShell>;
 }
 

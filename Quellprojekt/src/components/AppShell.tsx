@@ -1,9 +1,9 @@
 import { ReactNode, useState } from 'react';
 import { useAuth } from '@/context/useAuth';
-import { LayoutDashboard, Briefcase, MessageSquare, ClipboardList, FileClock, CalendarDays, HeartPulse, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Briefcase, MessageSquare, ClipboardList, FileClock, CalendarDays, HeartPulse, LogOut, Menu, X, UserRoundCog } from 'lucide-react';
 import { UpdaterControl } from '@/components/UpdaterControl';
 
-export type View = 'dashboard' | 'feedback' | 'measures' | 'audit' | 'absences' | 'complaints' | 'surveys' | 'cases';
+export type View = 'dashboard' | 'feedback' | 'measures' | 'audit' | 'absences' | 'complaints' | 'surveys' | 'cases' | 'users' | 'portal';
 
 interface Props {
   view?: View;
@@ -18,7 +18,7 @@ interface NavItem {
 }
 
 export function AppShell({ view, setView, children }: Props) {
-  const { profile, signOut } = useAuth();
+  const { profile, signOut, hasPermission } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
   if (!profile) return null;
@@ -42,8 +42,14 @@ export function AppShell({ view, setView, children }: Props) {
       { key: 'measures', label: 'Massnahmenbibliothek', icon: ClipboardList },
     );
   }
-  if (profile.role === 'hr' || profile.role === 'admin') {
+  if (hasPermission('audit.read')) {
     items.push({ key: 'audit', label: 'Audit-Log', icon: FileClock });
+  }
+  if (hasPermission('users.manage')) {
+    items.push({ key: 'users', label: 'Benutzerverwaltung', icon: UserRoundCog });
+  }
+  if (profile.role === 'mitarbeitend' && hasPermission('users.manage')) {
+    items.push({ key: 'portal', label: 'Mitarbeitendenportal', icon: Briefcase });
   }
 
   const activeKey = view==='feedback'?'surveys':view??'dashboard';
@@ -98,14 +104,19 @@ export function AppShell({ view, setView, children }: Props) {
             <div className="text-right hidden sm:block">
               <p className="text-sm font-medium text-slate-900 leading-tight">{profile.full_name}</p>
               <p className="text-xs text-slate-500 leading-tight">
-                {profile.role === 'hr'
+                {profile.app_role_label ?? (profile.role === 'hr'
                   ? 'HR / BGM'
                   : profile.role === 'fuehrung'
                   ? 'Führungskraft'
                   : profile.role === 'admin'
                   ? 'Admin'
-                  : profile.role === 'geschaeftsleitung' ? 'Geschäftsleitung' : 'Mitarbeitende'}
+                  : profile.role === 'geschaeftsleitung' ? 'Geschäftsleitung' : 'Mitarbeitende')}
               </p>
+              {(profile.position_title || profile.department) && (
+                <p className="text-xs text-slate-400 leading-tight">
+                  {[profile.position_title, profile.department].filter(Boolean).join(' · ')}
+                </p>
+              )}
             </div>
             <button
               onClick={signOut}

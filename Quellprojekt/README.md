@@ -51,10 +51,27 @@ Updates sind mit dem vorhandenen `0.1.0`-Installer noch nicht möglich. Die Offl
 
 ## Mit Supabase verbinden
 
-1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Die vorhandenen SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen die ausstehenden Migrationen bis und mit `025_restaurant_measures` anwenden. Vor einer Migration einen Datenbank-Backup erstellen. Diese ZIP-Datei enthält Quellcode und SQL-Migrationen. Bestehende Daten bleiben in ihrem bisherigen Supabase-Projekt.
+1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Die vorhandenen SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen mit Stand `025_restaurant_measures` zuerst ein Datenbank-Backup erstellen und danach die additive Migration `026_user_roles_permissions.sql` anwenden. Bestehende Daten bleiben in ihrem bisherigen Supabase-Projekt.
 2. `.env.example` als `.env.local` kopieren und `VITE_SUPABASE_URL` sowie `VITE_SUPABASE_ANON_KEY` setzen. Für das Frontend ausschliesslich den öffentlichen Anon-/Publishable-Key verwenden.
-3. Konten in Supabase Auth anlegen und ihre Profile in `public.app_users` mit den passenden Rollen einrichten. `hr` steuert die Themen. `geschaeftsleitung` nutzt das Dashboard lesend und `fuehrung` aktualisiert Umsetzungsschritte des eigenen Teams. Ein technisches `admin`-Konto erhält dadurch keinen Zugriff auf den Zeitplan. Ältere Bolt-Testinstanzen können aus dem ursprünglichen Projekt vorinstallierte Demo-Konten enthalten. Vor einem Einsatz mit betrieblichen Daten diese Konten überprüfen und entfernen beziehungsweise deaktivieren.
-4. Mit `npm run dev` im Browser starten oder mit `npm run build` ein Deployment erstellen. Den Ordner `dist/` auf einem HTTPS-Webhost als Single-Page-App bereitstellen, mit einem Fallback auf `index.html` für `/feedback`. Login, Hostingregion, Rechte und Dateispeicher im Zielprojekt vor einem Pilot prüfen.
+3. Einmalig das bestehende Profil des gewünschten ersten Administrationskontos im SQL Editor hochstufen. Ersetzen Sie die Beispieladresse und kontrollieren Sie anschliessend, dass genau ein Profil aktualisiert wurde:
+
+   ```sql
+   UPDATE public.app_users
+   SET role = 'admin', app_role_key = 'admin'
+   WHERE lower(email) = lower('IHRE-ANMELDE-E-MAIL');
+   ```
+
+   Dieses Konto erhält Benutzer- und Rollenverwaltung, aber keinen HR-Datenzugriff. Soll es zusätzlich HR-Daten sehen, muss es ausdrücklich eine HR-Datenrolle erhalten. Der Rollenbereich der App unterstützt dafür getrennte Rollen. `position_title` und `department` beschreiben Stelle und Abteilung und ändern keine Berechtigungen.
+4. Die Edge Function `user-admin` mit der Supabase CLI im Repository bereitstellen. Verknüpfen Sie die CLI vorher mit demselben Supabase-Projekt:
+
+   ```sh
+   supabase login
+   supabase link --project-ref IHRE-PROJEKT-REFERENZ
+   supabase functions deploy user-admin
+   ```
+
+   Die Funktion prüft das angemeldete Konto und legt Auth-Benutzer ausschliesslich serverseitig an. Der Service-Role-Key bleibt in der Supabase-Function-Umgebung und gehört niemals in `.env.local`, die App oder GitHub-Variablen. Einladungen werden in der Benutzerverwaltung der App angelegt; das einmalig angezeigte temporäre Passwort muss sicher übermittelt und bei der ersten Anmeldung geändert werden.
+5. Mit `npm run dev` im Browser starten oder mit `npm run build` ein Deployment erstellen. Den Ordner `dist/` auf einem HTTPS-Webhost als Single-Page-App bereitstellen, mit einem Fallback auf `index.html` für `/feedback`. Login, Hostingregion, Rechte und Dateispeicher im Zielprojekt vor einem Pilot prüfen.
 
 ## Prüfungen für diese Version
 
