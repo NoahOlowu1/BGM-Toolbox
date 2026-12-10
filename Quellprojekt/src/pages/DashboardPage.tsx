@@ -246,10 +246,7 @@ export function DashboardPage({cases, surveys, example, writable, onTreatSignal,
               ))}
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-sm text-slate-500">
-              <Lock className="w-4 h-4" />
-              Noch nicht genügend Beiträge (Mindestgruppengrösse {minGroupSize}).
-            </div>
+            <p className="text-sm text-slate-500">Noch keine anonymen Rückmeldungen.</p>
           )}
         </section>
       </div>
