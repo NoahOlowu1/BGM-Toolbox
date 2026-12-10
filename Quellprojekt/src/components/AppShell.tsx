@@ -79,6 +79,11 @@ export function AppShell({ view, setView, children }: Props) {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {import.meta.env.VITE_TEST_ENVIRONMENT === 'true' && (
+        <div role="status" className="bg-amber-100 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+          TESTUMGEBUNG · Nur synthetische Daten verwenden
+        </div>
+      )}
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">

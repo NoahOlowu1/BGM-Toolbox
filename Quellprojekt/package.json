@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:test": "node scripts/test-env.mjs vite --mode test",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "desktop:dev": "tauri dev",
+    "desktop:dev:test": "node scripts/test-env.mjs tauri dev --config src-tauri/tauri.test.conf.json",
     "desktop:build": "tauri build"
   },
   "dependencies": {

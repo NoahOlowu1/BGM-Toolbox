@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BGM-Toolbox Test",
+  "version": "0.3.1",
+  "identifier": "org.bgmtoolbox.desktop.test",
+  "app": {
+    "windows": [
+      {
+        "title": "BGM-Toolbox TEST",
+        "width": 1280,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 650
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true
+  },
+  "build": {
+    "beforeDevCommand": "npm.cmd run dev:test"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcyRjBEMzk0Nzc1MDNDQkIKUldTN1BGQjNsTlB3Y2tJSjNzYzRFTnlSRTE5QjdBeTY4WE5qR3ZFK3NiY2JFNktoa2d2SStCOFIK",
+      "endpoints": [
+        "https://github.com/NoahOlowu1/BGM-Toolbox/releases/download/test-channel/latest.json"
+      ]
+    }
+  }
+}
