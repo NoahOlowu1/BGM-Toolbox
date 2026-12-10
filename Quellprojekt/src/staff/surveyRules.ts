@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { dateLabel, type History, type PrecheckData } from '@/planning/model';
 
-export const MIN_GROUP_SIZE=5;
+export const MIN_GROUP_SIZE=1;
 export const SMALL_GROUP_LIMIT=20;
 export const SMALL_GROUP_NOTE='Kleine Gruppe, nur als Tendenz lesen';
 export const isSmallGroup=(n:number|null|undefined)=>n!=null&&n<SMALL_GROUP_LIMIT;

@@ -39,7 +39,7 @@ export function WorkloadSurveyForm({ onClose, submitSurvey }: Props) {
         <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 mb-6">
           <p className="text-xs text-amber-900 leading-relaxed">
             <strong>Freiwillige Rückmeldung zur Arbeitsbelastung.</strong> Deine Antworten werden in einer separaten Umfrage erfasst,
-            ohne Bezug zu deiner Person oder Fehlzeit. HR sieht nur aggregierte Auswertungen ab Mindestgruppengrösse.
+            ohne Bezug zu deiner Person oder Fehlzeit. HR sieht aggregierte Auswertungen nach Fristende bereits ab einer Antwort.
             Teilnahme ist freiwillig und jederzeit überspringbar.
           </p>
         </div>

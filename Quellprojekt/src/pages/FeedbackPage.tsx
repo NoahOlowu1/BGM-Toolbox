@@ -38,7 +38,7 @@ export function FeedbackPage({ embedded, onClose, onSubmitFeedback }: { embedded
           <CheckCircle2 className="w-12 h-12 text-teal-600 mx-auto mb-4" />
           <h1 className="text-xl font-semibold text-slate-900 mb-2">Feedback gesendet</h1>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Dein Feedback wurde ohne Namensfeld erfasst. Die Auswertung zeigt zusammengefasste Kategorien ab der Mindestgruppengrösse.
+            Dein Feedback wurde ohne Namensfeld erfasst.             HR sieht Kategorie und Nachricht ohne Namensfeld. Text und Zeitpunkt können trotzdem Rückschlüsse auf Personen ermöglichen.
           </p>
           {embedded && onClose && (
             <button
@@ -75,7 +75,7 @@ export function FeedbackPage({ embedded, onClose, onSubmitFeedback }: { embedded
           <p className="text-xs text-slate-600 leading-relaxed">
             <strong>Was wird gespeichert?</strong> Kategorie, Nachricht und Erfassungszeitpunkt ohne Namensfeld.
             <br />
-            <strong>Was sieht HR?</strong> Zusammengefasste Kategorien ab der Mindestgruppengrösse.
+            <strong>Was sieht HR?</strong> Kategorie und Nachricht ohne Namensfeld. Text und Zeitpunkt können trotzdem Rückschlüsse auf Personen ermöglichen.
             <br />
             Bitte keine Namen oder andere Angaben eintragen, die eine Person erkennbar machen.
           </p>

@@ -16,6 +16,7 @@ npm run dev
 ```
 
 Ohne konfigurierte Supabase-Variablen startet die Entwicklungsvorschau im Demo-Modus.
+Der Mond-/Sonne-Schalter unten rechts aktiviert den Dunkelmodus; die Auswahl wird auf dem Gerät gespeichert.
 
 ## Windows-Desktop-App
 
@@ -77,7 +78,7 @@ Test-Releases und Installer liegen in diesem öffentlichen GitHub-Repository und
 ## Mit Supabase verbinden
 
 1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Ein Supabase-Projekt ist in der App jeweils ein eigener Betrieb; eine Firmenauswahl innerhalb eines Projekts gibt es nicht. So bleiben Testfirma und Produktionsdaten vollständig getrennt. Nur synthetische Testkonten und Testantworten anlegen.
-2. In einem neuen Testprojekt alle SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen alle noch fehlenden, neu veröffentlichten Migrationen der Reihe nach anwenden, einschliesslich `027_grant_user_admin_role_reads.sql`, `028_immediate_anonymous_feedback.sql` und `029_single_response_case_assessment.sql`.
+2. In einem neuen Testprojekt alle SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen alle noch fehlenden, neu veröffentlichten Migrationen der Reihe nach anwenden, einschliesslich `027_grant_user_admin_role_reads.sql`, `028_immediate_anonymous_feedback.sql`, `029_single_response_case_assessment.sql` und `030_single_response_thresholds_and_feedback_rpc.sql`.
 3. Für einen vom Produktionsprojekt getrennten lokalen Start `.env.test.example` nach `.env.test.local` kopieren und dort URL sowie öffentlichen Anon-/Publishable-Key des **Testprojekts** eintragen. Das Startskript verlangt die explizite Markierung `VITE_TEST_ENVIRONMENT=true` und verwendet ausschliesslich diese Testwerte, auch wenn `.env.local` andere Zugangsdaten enthält:
 
    ```sh
@@ -112,7 +113,7 @@ Test-Releases und Installer liegen in diesem öffentlichen GitHub-Repository und
    ```
 
    Die Funktion prüft das angemeldete Konto und legt Auth-Benutzer ausschliesslich serverseitig an. Der Service-Role-Key bleibt in der Supabase-Function-Umgebung und gehört niemals in `.env.local`, die App oder GitHub-Variablen. Einladungen werden in der Benutzerverwaltung der App angelegt; das einmalig angezeigte temporäre Passwort muss sicher übermittelt und bei der ersten Anmeldung geändert werden.
-6. Für realistische Rückläufe mindestens fünf synthetische Mitarbeitendenkonten über die Benutzerverwaltung einladen. Die Ergebnisse werden erst ab der Mindestgruppengrösse sichtbar. Jedes Konto separat anmelden und die bereitgestellten Fragebögen beantworten; keine echten Beschäftigtendaten verwenden.
+6. Für realistische Rückläufe mehrere synthetische Mitarbeitendenkonten über die Benutzerverwaltung einladen. Nach Ablauf der Befragungsfrist wird die Auswertung bereits ab einer Antwort sichtbar. Jedes Konto separat anmelden und die bereitgestellten Fragebögen beantworten; keine echten Beschäftigtendaten verwenden.
 7. Für Produktion weiterhin `.env.example` nach `.env.local` kopieren und die Produktionszugangsdaten eintragen. Mit `npm run dev` starten oder mit `npm run build` ein Deployment erstellen. Den Ordner `dist/` auf einem HTTPS-Webhost als Single-Page-App bereitstellen, mit einem Fallback auf `index.html` für `/feedback`.
 
 ## Prüfungen für diese Version
@@ -137,7 +138,7 @@ Verlauf erhalten.
 HR wählt in einem Traktandum eine Fragebogenvorlage, passt bei Bedarf
 die Fragen an und markiert die gewünschten Mitarbeitenden. Sie öffnen
 den zugewiesenen Fragebogen nach der Anmeldung im Portal. Die Auswertung
-wird erst nach Fristende und ab der Mindestgruppengrösse freigegeben.
+wird erst nach Fristende und ab einer Antwort freigegeben.
 Die erste Frage dient als Wirkungsindikator. HR kann den Kennwert in
 die Evaluation übernehmen.
 
@@ -167,8 +168,9 @@ mit erfundenen Profilen. Im Online-Betrieb bestimmt das Profil in
   bleibt eine Schätzung auf Basis der Kalendertage der Absenzfälle.
 - **Mitarbeitende** sehen nur ihre eigenen Fehlzeiten. Eine persönliche
   Beschwerde geht an HR, der Bearbeitungsstand bleibt für die meldende
-  Person sichtbar. Der bisherige anonyme Feedback-Kanal ist davon
-  getrennt.
+  Person sichtbar. Anonyme Rückmeldungen und namensgebundene Beschwerden
+  bleiben getrennte Eingabewege, erscheinen für HR aber gemeinsam und klar
+  gekennzeichnet in der Eingangsliste.
 - Im vereinfachten Zeitplan sehen Mitarbeitende laufende Massnahmen ihres
   Teams oder des Gesamtbetriebs. Für betriebsweite Massnahmen im
   HR-Zeitplan «Gesamtbetrieb» oder «Alle Bereiche» als Bereich verwenden.
@@ -198,9 +200,9 @@ Teilziele gezählt.
 
 HR findet die im Portal bereitgestellten Befragungen unter «Fragebögen»
 und kann aus einem Detail direkt in das verknüpfte Monatstraktandum
-wechseln. Die Rücklaufzahl wird ab der Mindestgruppengrösse sichtbar.
+wechseln. Die Rücklaufzahl wird ab einer Antwort sichtbar.
 Die Ergebnisse sind nach Fristende oder nach bestätigtem vorzeitigem
-Beenden sichtbar, sofern die Mindestgruppengrösse erreicht ist.
+Beenden sichtbar, sofern mindestens eine Antwort vorliegt.
 
 
 ## Laufzeitempfehlungen, Bedarfsanalyse und datierte Prüfungen
@@ -223,7 +225,7 @@ Neue Planungen verwenden automatisch den datierten Rhythmus.
   sieben Tage bleiben. Der Monat in der Agenda dient zur Navigation.
 - Für mehrere Termine derselben Massnahme im gleichen Monat können separate
   Fragebögen bereitgestellt werden. Rückläufe sind unter «Fragebögen» einsehbar.
-  Die Regel zur Mindestgruppengrösse gilt auch für Bedarfsfragebögen.
+  Die Auswertung von Bedarfsfragebögen wird nach Fristende ab einer Antwort freigegeben.
 
 
 ## Datenerhebung, Ausgangsmessung und laufende Fehlzeiten
@@ -240,7 +242,7 @@ Für eine bestehende Installation mit Migration 014 kommt
   aus vorhandenen Daten mit Indikator, Einheit, Datum und Quelle erfassen
   oder eine freiwillige Portalbefragung bereitstellen. Ihre Antwortfrist liegt
   vor dem Start. Nach Befragungsende stehen aggregierte Ergebnisse ab
-  Mindestgruppengrösse zur Verfügung. «Als Ausgangswert übernehmen» speichert
+  einer Antwort zur Verfügung. «Als Ausgangswert übernehmen» speichert
   den Zustimmungsanteil der Hauptfrage und die Zahl der Antworten bei der
   Massnahme. Dieselbe Hauptfrage steht in späteren Evaluationen als Vorlage
   bereit. Bei gleicher Frage zeigt die Entscheidungskarte die Differenz in

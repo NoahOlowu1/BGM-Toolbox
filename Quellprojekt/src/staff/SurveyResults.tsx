@@ -4,6 +4,7 @@ import { caseStatus, surveyNames, type CaseRecord, type CaseStore } from '@/case
 import { dateLabel } from '@/planning/model';
 import { getErrorMessage } from '@/lib/supabase';
 import { consent, MIN_GROUP_SIZE, turnout } from './surveyRules';
+import { MIN_CLARIFY_RESPONSES } from '@/cases/model';
 import type { SurveyIndexRow, SurveyStore } from './surveys';
 
 const button='rounded-lg border bg-white px-3 py-2 text-sm font-medium hover:border-teal-600';
@@ -52,7 +53,7 @@ export function SurveyResults({cases, legacy, onOpenCase}:{
       <div>
         <h2 className="font-semibold">{surveyNames[s.kind]} · {r.title}</h2>
         <p className="text-sm text-slate-700">{r.team} · Frist {dateLabel(s.closes_on)} · {s.closed?'Beendet':caseStatus(r)==='eingefroren'?'Pausiert':'Offen'}</p>
-        <p className="text-sm text-slate-700">{s.closed ? s.count===null?'Mindestgrösse nicht erreicht':s.count+' Antworten' : turnout(s.count,minimum)}</p>
+        <p className="text-sm text-slate-700">{s.closed ? s.count===null?'Mindestgrösse nicht erreicht':s.count+' Antworten' : turnout(s.count,s.kind==='clarify'?MIN_CLARIFY_RESPONSES:minimum)}</p>
       </div><button type="button" className={button} onClick={()=>onOpenCase(r.id)}>Thema öffnen</button>
     </article>)}
     {legacyError && <p role="alert" className="text-sm text-red-800">{legacyError}</p>}
