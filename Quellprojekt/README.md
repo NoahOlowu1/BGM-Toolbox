@@ -49,29 +49,71 @@ Vor dem ersten Release:
 
 Updates sind mit dem vorhandenen `0.1.0`-Installer noch nicht möglich. Die Offline-Synchronisierung produktiver Daten ist ebenfalls noch nicht enthalten.
 
-## Mit Supabase verbinden
+## Test-Installer und Test-Updates
 
-1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Die vorhandenen SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen mit Stand `025_restaurant_measures` zuerst ein Datenbank-Backup erstellen und danach die additive Migration `026_user_roles_permissions.sql` anwenden. Bestehende Daten bleiben in ihrem bisherigen Supabase-Projekt.
-2. `.env.example` als `.env.local` kopieren und `VITE_SUPABASE_URL` sowie `VITE_SUPABASE_ANON_KEY` setzen. Für das Frontend ausschliesslich den öffentlichen Anon-/Publishable-Key verwenden.
-3. Einmalig das bestehende Profil des gewünschten ersten Administrationskontos im SQL Editor hochstufen. Ersetzen Sie die Beispieladresse und kontrollieren Sie anschliessend, dass genau ein Profil aktualisiert wurde:
+Testinstallationen verwenden die eigene Kennung `org.bgmtoolbox.desktop.test`, eine getrennte Supabase-Testinstanz und einen separaten Tauri-Signaturschlüssel. Sie beziehen Updates ausschliesslich aus dem GitHub-Kanal `test-channel`; der normale Installer bleibt am stabilen Produktionskanal.
 
-   ```sql
-   UPDATE public.app_users
-   SET role = 'admin', app_role_key = 'admin'
-   WHERE lower(email) = lower('IHRE-ANMELDE-E-MAIL');
+Vor dem ersten Test-Release:
+
+1. Erzeuge lokal einen eigenen Test-Signaturschlüssel. Den privaten Schlüssel und sein Passwort niemals committen oder teilen:
+
+   ```powershell
+   npm.cmd exec -- tauri signer generate -w "$env:USERPROFILE\.tauri\bgm-toolbox-test.key"
    ```
 
-   Dieses Konto erhält Benutzer- und Rollenverwaltung, aber keinen HR-Datenzugriff. Soll es zusätzlich HR-Daten sehen, muss es ausdrücklich eine HR-Datenrolle erhalten. Der Rollenbereich der App unterstützt dafür getrennte Rollen. `position_title` und `department` beschreiben Stelle und Abteilung und ändern keine Berechtigungen.
-4. Die Edge Function `user-admin` mit der Supabase CLI im Repository bereitstellen. Verknüpfen Sie die CLI vorher mit demselben Supabase-Projekt:
+2. Ersetze den Wert von `plugins.updater.pubkey` in `src-tauri/tauri.test.conf.json` durch den ausgegebenen öffentlichen Testschlüssel. Hinterlege den Inhalt des privaten Schlüssels und sein Passwort als GitHub-Actions-Secrets `TEST_TAURI_SIGNING_PRIVATE_KEY` und `TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Der Testschlüssel muss sich vom Produktionsschlüssel unterscheiden.
+3. Lege in den GitHub-Repository-Variablen `VITE_TEST_SUPABASE_URL` und `VITE_TEST_SUPABASE_ANON_KEY` die Werte des Testprojekts ab. Die URL darf nicht mit `VITE_SUPABASE_URL` (Produktion) übereinstimmen.
+4. Erhöhe für jede Testversion `version` in `src-tauri/tauri.test.conf.json`, erstelle den dazu passenden Tag und pushe ihn. Für die erste Testversion:
+
+   ```powershell
+   git tag test-v0.3.1
+   git push origin test-v0.3.1
+   ```
+
+   GitHub Actions baut den signierten Test-Installer als Vorab-Release und aktualisiert automatisch den separaten Updater-Kanal. Den Installer findest du im Release `test-v0.3.1`; die installierte Test-App kann spätere Testversionen über «Updates» suchen. Beim Erhöhen von Produktionsversionen bleibt die Testversion unabhängig und muss weiterhin pro Testupdate hochgezählt werden.
+
+Test-Releases und Installer liegen in diesem öffentlichen GitHub-Repository und sind öffentlich zugänglich. Sie enthalten ausschliesslich den öffentlichen Supabase-Schlüssel der Testinstanz. Keine echten Personen- oder Produktionsdaten für Tests verwenden.
+
+## Mit Supabase verbinden
+
+1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Ein Supabase-Projekt ist in der App jeweils ein eigener Betrieb; eine Firmenauswahl innerhalb eines Projekts gibt es nicht. So bleiben Testfirma und Produktionsdaten vollständig getrennt. Nur synthetische Testkonten und Testantworten anlegen.
+2. In einem neuen Testprojekt alle SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf einer bestehenden Instanz mit Stand `026_user_roles_permissions` die additive Migration `027_grant_user_admin_role_reads.sql` anwenden. Sie gibt der Edge Function den nötigen Lesezugriff auf die Rollentabellen.
+3. Für einen vom Produktionsprojekt getrennten lokalen Start `.env.test.example` nach `.env.test.local` kopieren und dort URL sowie öffentlichen Anon-/Publishable-Key des **Testprojekts** eintragen. Das Startskript verlangt die explizite Markierung `VITE_TEST_ENVIRONMENT=true` und verwendet ausschliesslich diese Testwerte, auch wenn `.env.local` andere Zugangsdaten enthält:
+
+   ```sh
+   npm run dev:test
+   ```
+
+   Für die separate Test-Desktop-App:
+
+   ```sh
+   npm run desktop:dev:test
+   ```
+
+   Sie wird als «BGM-Toolbox Test» mit eigener App-Kennung gestartet und zeigt im Fenster zusätzlich «TESTUMGEBUNG». Der veröffentlichte Installer und die Release-GitHub-Variablen bleiben unverändert mit Produktion verbunden.
+4. Im Testprojekt unter Authentication ein erstes Test-Admin-Konto anlegen. Danach im SQL Editor **des Testprojekts** das zugehörige Profil erstellen:
+
+   ```sql
+   INSERT INTO public.app_users (id, full_name, role, team, email, app_role_key)
+   SELECT id, 'Test-Administration', 'admin', 'Testfirma', email, 'admin'
+   FROM auth.users
+   WHERE lower(email) = lower('TEST-ADMIN-E-MAIL')
+   ON CONFLICT (id) DO UPDATE
+   SET role = 'admin', team = 'Testfirma', app_role_key = 'admin';
+   ```
+
+   Dieses Testkonto kann Testbenutzer verwalten, erhält aber nicht automatisch HR-Datenzugriff. Die Testfirma ist der gesamte Inhalt dieses Supabase-Projekts; «Testfirma» hier dient als Test-Teambezeichnung.
+5. Die Edge Function `user-admin` mit der Supabase CLI im Repository bereitstellen. Verknüpfen Sie die CLI mit dem Testprojekt:
 
    ```sh
    supabase login
-   supabase link --project-ref IHRE-PROJEKT-REFERENZ
+   supabase link --project-ref TEST-PROJEKT-REFERENZ
    supabase functions deploy user-admin
    ```
 
    Die Funktion prüft das angemeldete Konto und legt Auth-Benutzer ausschliesslich serverseitig an. Der Service-Role-Key bleibt in der Supabase-Function-Umgebung und gehört niemals in `.env.local`, die App oder GitHub-Variablen. Einladungen werden in der Benutzerverwaltung der App angelegt; das einmalig angezeigte temporäre Passwort muss sicher übermittelt und bei der ersten Anmeldung geändert werden.
-5. Mit `npm run dev` im Browser starten oder mit `npm run build` ein Deployment erstellen. Den Ordner `dist/` auf einem HTTPS-Webhost als Single-Page-App bereitstellen, mit einem Fallback auf `index.html` für `/feedback`. Login, Hostingregion, Rechte und Dateispeicher im Zielprojekt vor einem Pilot prüfen.
+6. Für realistische Rückläufe mindestens fünf synthetische Mitarbeitendenkonten über die Benutzerverwaltung einladen. Die Ergebnisse werden erst ab der Mindestgruppengrösse sichtbar. Jedes Konto separat anmelden und die bereitgestellten Fragebögen beantworten; keine echten Beschäftigtendaten verwenden.
+7. Für Produktion weiterhin `.env.example` nach `.env.local` kopieren und die Produktionszugangsdaten eintragen. Mit `npm run dev` starten oder mit `npm run build` ein Deployment erstellen. Den Ordner `dist/` auf einem HTTPS-Webhost als Single-Page-App bereitstellen, mit einem Fallback auf `index.html` für `/feedback`.
 
 ## Prüfungen für diese Version
 

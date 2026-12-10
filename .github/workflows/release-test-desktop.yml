@@ -1,0 +1,91 @@
+name: Test desktop release
+
+on:
+  push:
+    tags:
+      - "test-v*"
+
+jobs:
+  release-test:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Quellprojekt/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        working-directory: Quellprojekt
+        run: npm ci
+
+      - name: Validate isolated test release settings
+        shell: pwsh
+        env:
+          VITE_TEST_SUPABASE_URL: ${{ vars.VITE_TEST_SUPABASE_URL }}
+          VITE_TEST_SUPABASE_ANON_KEY: ${{ vars.VITE_TEST_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          TEST_TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TEST_TAURI_SIGNING_PRIVATE_KEY }}
+          TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:VITE_TEST_SUPABASE_URL)) { throw "Set VITE_TEST_SUPABASE_URL to the test Supabase project." }
+          if ([string]::IsNullOrWhiteSpace($env:VITE_TEST_SUPABASE_ANON_KEY)) { throw "Set VITE_TEST_SUPABASE_ANON_KEY to the test project's public key." }
+          if ([string]::IsNullOrWhiteSpace($env:TEST_TAURI_SIGNING_PRIVATE_KEY)) { throw "Set TEST_TAURI_SIGNING_PRIVATE_KEY." }
+          if ([string]::IsNullOrWhiteSpace($env:TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD)) { throw "Set TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD." }
+          if (-not [string]::IsNullOrWhiteSpace($env:VITE_SUPABASE_URL) -and $env:VITE_TEST_SUPABASE_URL -eq $env:VITE_SUPABASE_URL) { throw "The test Supabase URL must not be the production URL." }
+          $config = Get-Content "Quellprojekt\src-tauri\tauri.test.conf.json" -Raw | ConvertFrom-Json
+          $productionConfig = Get-Content "Quellprojekt\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json
+          $tagVersion = $env:GITHUB_REF_NAME -replace '^test-v', ''
+          if ($tagVersion -ne $config.version) { throw "Tag version must match tauri.test.conf.json version ($($config.version))." }
+          if ($config.identifier -eq "org.bgmtoolbox.desktop") { throw "The test app must have a separate bundle identifier." }
+          if ($config.plugins.updater.pubkey -eq $productionConfig.plugins.updater.pubkey) { throw "Set the dedicated test updater public key in tauri.test.conf.json." }
+          if (-not $config.bundle.createUpdaterArtifacts) { throw "Enable bundle.createUpdaterArtifacts in tauri.conf.json." }
+
+      - name: Check frontend
+        working-directory: Quellprojekt
+        env:
+          VITE_TEST_ENVIRONMENT: "true"
+          VITE_SUPABASE_URL: ${{ vars.VITE_TEST_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_TEST_SUPABASE_ANON_KEY }}
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Build and publish test installer
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TEST_TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TEST_TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          VITE_TEST_ENVIRONMENT: "true"
+          VITE_SUPABASE_URL: ${{ vars.VITE_TEST_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_TEST_SUPABASE_ANON_KEY }}
+        with:
+          projectPath: Quellprojekt
+          args: --config src-tauri/tauri.test.conf.json
+          tagName: ${{ github.ref_name }}
+          releaseName: BGM-Toolbox Test ${{ github.ref_name }}
+          releaseBody: "Test installer for the separate Supabase test project. Do not use with production data."
+          releaseDraft: false
+          prerelease: true
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+
+      - name: Publish latest test updater manifest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/test-updater"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir "$RUNNER_TEMP/test-updater"
+          if gh release view test-channel --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload test-channel "$RUNNER_TEMP/test-updater/latest.json" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create test-channel "$RUNNER_TEMP/test-updater/latest.json" --repo "$GITHUB_REPOSITORY" --title "BGM-Toolbox Test updater feed" --notes "Automatically updated feed for test installations." --prerelease --target "$GITHUB_SHA"
+          fi
