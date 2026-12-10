@@ -12,6 +12,7 @@ export const allTeams = 'Gesamtbetrieb';
 export const ideaQuestion = 'Was würdest du ändern? Wie könnten wir es ausprobieren?';
 export const phases = ['Klären', 'Ideen sammeln', 'Entscheiden', 'Umsetzen', 'Wirkung prüfen'];
 export type Kind = 'clarify' | 'vote' | 'impact';
+export const MIN_CLARIFY_RESPONSES = 1;
 export type CaseSeed = { key: string; category: string; title: string; problem: string; team: string; measureId?: string };
 export type CaseDecision = { need: string; resources: string; note: string; owner: string; outcome: string };
 export type CasePlan = { measure: string; title: string; steps: string[]; budget: number; start: string; end: string; message: string; guide?: MeasureGuide };

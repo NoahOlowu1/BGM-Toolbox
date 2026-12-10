@@ -6,7 +6,7 @@ import { checkDates, durationFor, recommendedEnd } from '@/planning/durations';
 import { needsOnlyId, type Measure } from '@/planning/catalog';
 import { MIN_GROUP_SIZE, SMALL_GROUP_LIMIT, SMALL_GROUP_NOTE, measurement, turnout } from '@/staff/surveyRules';
 import type { Person, StaffStore } from '@/staff/model';
-import { allTeams, caseDue, casePhase, caseStatus, decisionValid, guideComplete, ideaQuestion, launchDefaults, launchWarning, phases, surveyNames,
+import { allTeams, caseDue, casePhase, caseStatus, decisionValid, guideComplete, ideaQuestion, launchDefaults, launchWarning, MIN_CLARIFY_RESPONSES, phases, surveyNames,
   type Kind, type CaseDecision, type CaseLaunch, type CasePlan, type CaseRecord, type CaseResult, type CaseSeed, type CaseStore } from './model';
 import { CaseControls } from './CaseControls';
 import { ImpactComparison } from './ImpactComparison';
@@ -68,7 +68,7 @@ export function CasesPage({store, staff, seed, measures, role, initialCaseId, on
     });
   }
   function newCase() {
-    setDraft(launchDefaults({key:crypto.randomUUID(),category:'allgemein',title:'',problem:'',team:allTeams},people,minimum));
+    setDraft(launchDefaults({key:crypto.randomUUID(),category:'allgemein',title:'',problem:'',team:allTeams},people,MIN_CLARIFY_RESPONSES));
   }
   return <div className="space-y-4">
     {!record && <header className="flex flex-wrap items-center justify-between gap-2">
@@ -85,7 +85,7 @@ export function CasesPage({store, staff, seed, measures, role, initialCaseId, on
         <label className="block text-sm">Was soll sich im Arbeitsalltag verbessern?<textarea className={input} required maxLength={600} value={draft.problem} onChange={e => setDraft({...draft,problem:e.target.value})}/></label>
       </> : <><h2 className="text-lg font-semibold">{draft.title}</h2><p>{draft.problem}</p></>}
       <p className="text-sm text-slate-700">{draft.team} · {draft.people.length} Eingeladene · Antwortfrist {dateLabel(draft.closes_on)}</p>
-      {launchWarning(draft,people,minimum) && <p className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{launchWarning(draft,people,minimum)}</p>}
+      {launchWarning(draft,people,MIN_CLARIFY_RESPONSES) && <p className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{launchWarning(draft,people,MIN_CLARIFY_RESPONSES)}</p>}
       <div className="flex flex-wrap gap-2">
         <button className={primary} disabled={busy || !draft.people.length}>Team fragen</button>
         {!seed && <button type="button" className={button} onClick={()=>setDraft(undefined)}>Abbrechen</button>}
@@ -94,7 +94,7 @@ export function CasesPage({store, staff, seed, measures, role, initialCaseId, on
       <details className="rounded-lg border p-3"><summary className="cursor-pointer text-sm font-medium">Anpassen</summary>
         <div className="mt-3 space-y-3">
           <label className="block text-sm">Bereich<select className={input} value={draft.team} onChange={e => {
-            const next = launchDefaults({...draft,team:e.target.value},people,minimum);
+            const next = launchDefaults({...draft,team:e.target.value},people,MIN_CLARIFY_RESPONSES);
             setDraft({...draft,team:next.team,people:next.people});
           }}>{[...new Set([allTeams,draft.team,...people.map(p => p.team)])].map(team => <option key={team}>{team}</option>)}</select></label>
           <label className="block text-sm">Antwortfrist<input type="date" className={input} min={today()} required value={draft.closes_on} onChange={e => setDraft({...draft,closes_on:e.target.value})}/></label>
@@ -131,9 +131,10 @@ export function CasesPage({store, staff, seed, measures, role, initialCaseId, on
 }
 
 function Results({survey,minimum}: {survey: CaseResult;minimum: number}) {
+  const required=survey.kind==='clarify'?MIN_CLARIFY_RESPONSES:minimum;
   return <div className="space-y-2">
     <h3 className="font-semibold">{surveyNames[survey.kind]}</h3>
-    {!survey.closed ? <p className="text-sm">Bis {dateLabel(survey.closes_on)}{survey.count !== null && ' · '+turnout(survey.count,minimum)}</p> :
+    {!survey.closed ? <p className="text-sm">Bis {dateLabel(survey.closes_on)}{survey.count !== null && ' · '+turnout(survey.count,required)}</p> :
       survey.hits && survey.count !== null ? <>
         <ul className="space-y-1 text-sm">{(survey.options ?? survey.questions).map((q,i) => <li key={i}>
           {q} · <strong>{survey.kind === 'vote' || survey.count! < SMALL_GROUP_LIMIT
@@ -141,7 +142,7 @@ function Results({survey,minimum}: {survey: CaseResult;minimum: number}) {
             : `${Math.round(100 * survey.hits![i] / survey.count!)} % Zustimmung`}</strong>
         </li>)}</ul>
         {survey.count < SMALL_GROUP_LIMIT && <p className="text-xs text-slate-600">{SMALL_GROUP_NOTE}</p>}
-      </> : <p className="text-sm">Für die Auswertung sind mindestens {minimum} Antworten nötig.</p>}
+      </> : <p className="text-sm">{required===1?'Für die Auswertung genügt eine Antwort.':`Für die Auswertung sind mindestens ${required} Antworten nötig.`}</p>}
   </div>;
 }
 

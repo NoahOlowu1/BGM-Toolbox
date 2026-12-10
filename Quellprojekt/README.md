@@ -77,7 +77,7 @@ Test-Releases und Installer liegen in diesem öffentlichen GitHub-Repository und
 ## Mit Supabase verbinden
 
 1. Für einen ersten Online-Test ein getrenntes Supabase-Testprojekt verwenden. Ein Supabase-Projekt ist in der App jeweils ein eigener Betrieb; eine Firmenauswahl innerhalb eines Projekts gibt es nicht. So bleiben Testfirma und Produktionsdaten vollständig getrennt. Nur synthetische Testkonten und Testantworten anlegen.
-2. In einem neuen Testprojekt alle SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen alle noch fehlenden, neu veröffentlichten Migrationen der Reihe nach anwenden, einschliesslich `027_grant_user_admin_role_reads.sql` und `028_immediate_anonymous_feedback.sql`.
+2. In einem neuen Testprojekt alle SQL-Migrationen in `supabase/migrations` in ihrer Zeitstempelreihenfolge anwenden. Auf bestehenden Instanzen alle noch fehlenden, neu veröffentlichten Migrationen der Reihe nach anwenden, einschliesslich `027_grant_user_admin_role_reads.sql`, `028_immediate_anonymous_feedback.sql` und `029_single_response_case_assessment.sql`.
 3. Für einen vom Produktionsprojekt getrennten lokalen Start `.env.test.example` nach `.env.test.local` kopieren und dort URL sowie öffentlichen Anon-/Publishable-Key des **Testprojekts** eintragen. Das Startskript verlangt die explizite Markierung `VITE_TEST_ENVIRONMENT=true` und verwendet ausschliesslich diese Testwerte, auch wenn `.env.local` andere Zugangsdaten enthält:
 
    ```sh
