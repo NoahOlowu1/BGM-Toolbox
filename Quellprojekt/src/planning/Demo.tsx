@@ -9,7 +9,7 @@ import {MIN_GROUP_SIZE} from '@/staff/surveyRules';
 import {readDemoLocalValue,storeDemoLocalValue} from '@/lib/demoStorage';
 import {ResponsesTabs} from '@/components/ResponsesTabs';
 import { useEffect, useMemo, useState } from 'react';
-import { HRAbsencesPage, Complaints, StaffPortal } from '@/staff/StaffPages';
+import { HRAbsencesPage, StaffPortal } from '@/staff/StaffPages';
 import { demoAbsenceAdditions, demoPeople, offlineStaff } from '@/staff/store';
 import { CATEGORY_LABELS, type Category } from '@/lib/supabase';
 import { HeartPulse } from 'lucide-react';
@@ -82,7 +82,7 @@ export function Demo() {
   const navigation:{id:View;label:string}[]=[
     ...(allowed?[{id:'dashboard' as const,label:'Dashboard'}]:[]),
     {id:'cases',label:role==='fuehrung'?'Mein Team':'Themen'},
-    ...(hr?([{id:'absences',label:'Fehlzeiten'},{id:'complaints',label:'Beschwerden'},{id:'surveys',label:'Rückmeldungen'},{id:'measures',label:'Bibliothek'}] as const):[]),
+    ...(hr?([{id:'absences',label:'Fehlzeiten'},{id:'surveys',label:'Rückmeldungen & Beschwerden'},{id:'measures',label:'Bibliothek'}] as const):[]),
   ];
   return <div className="min-h-screen bg-slate-50 text-slate-900">
     <header className="bg-gradient-to-r from-slate-950 via-slate-900 to-teal-900 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
@@ -125,9 +125,8 @@ export function Demo() {
           onSelectCase={id=>detail(id,true)} onOpenCases={()=>navigate('cases')} onTreatSignal={signal=>launch(fromSignal(signal),true)}
           onNewCase={()=>launch({key:crypto.randomUUID(),category:'allgemein',title:'',problem:'',team:allTeams},true)} onOpenFeedback={hr?()=>navigate('feedback'):undefined}/>
       : view==='absences' && hr ? <HRAbsencesPage store={staff} onSaved={()=>setEntered(demoAbsenceAdditions())}/>
-      : view==='complaints' && hr ? <Complaints store={staff} hr/>
       : view==='surveys' && hr ? <><ResponsesTabs tab="surveys" onSelect={navigate}/><SurveyResults cases={cases} legacy={inboxStore} onOpenCase={detail}/></>
-      : view==='feedback' && hr ? <><ResponsesTabs tab="feedback" onSelect={navigate}/><FeedbackInboxPage example={currentExample.feedback}/></>
+      : view==='feedback' && hr ? <><ResponsesTabs tab="feedback" onSelect={navigate}/><FeedbackInboxPage example={currentExample.feedback} staff={staff}/></>
       : view==='measures' && hr ? <Catalog measures={demoMeasures} onPlan={openMeasureCase}/>
       : <p className="rounded-xl border bg-white p-4">Für diese Rolle sind keine Themen freigegeben.</p>}
     </main>

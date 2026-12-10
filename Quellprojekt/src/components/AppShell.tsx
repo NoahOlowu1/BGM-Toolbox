@@ -1,9 +1,9 @@
 import { ReactNode, useState } from 'react';
 import { useAuth } from '@/context/useAuth';
-import { LayoutDashboard, Briefcase, MessageSquare, ClipboardList, FileClock, CalendarDays, HeartPulse, LogOut, Menu, X, UserRoundCog } from 'lucide-react';
+import { LayoutDashboard, Briefcase, ClipboardList, FileClock, CalendarDays, HeartPulse, LogOut, Menu, X, UserRoundCog } from 'lucide-react';
 import { UpdaterControl } from '@/components/UpdaterControl';
 
-export type View = 'dashboard' | 'feedback' | 'measures' | 'audit' | 'absences' | 'complaints' | 'surveys' | 'cases' | 'users' | 'portal';
+export type View = 'dashboard' | 'feedback' | 'measures' | 'audit' | 'absences' | 'surveys' | 'cases' | 'users' | 'portal';
 
 interface Props {
   view?: View;
@@ -37,8 +37,7 @@ export function AppShell({ view, setView, children }: Props) {
     items.push(
       { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { key: 'absences', label: 'Fehlzeiten', icon: CalendarDays },
-      { key: 'complaints', label: 'Beschwerden', icon: MessageSquare },
-      { key: 'surveys', label: 'Rückmeldungen', icon: ClipboardList },
+      { key: 'surveys', label: 'Rückmeldungen & Beschwerden', icon: ClipboardList },
       { key: 'measures', label: 'Massnahmenbibliothek', icon: ClipboardList },
     );
   }

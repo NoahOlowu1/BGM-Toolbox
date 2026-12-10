@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AuthProvider } from '@/context/AuthContext';
 import { useAuth } from '@/context/useAuth';
 import { LoginPage } from '@/pages/LoginPage';
-import { HRAbsencesPage, Complaints, StaffPortal } from '@/staff/StaffPages';
+import { HRAbsencesPage, StaffPortal } from '@/staff/StaffPages';
 import { onlineStaff } from '@/staff/store';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { FeedbackInboxPage } from '@/pages/FeedbackInboxPage';
@@ -25,6 +25,7 @@ import { Catalog } from '@/planning/MeasureCatalog';
 import { loadMeasures } from '@/planning/online';
 import type { Measure } from '@/planning/catalog';
 import { allTeams } from '@/cases/model';
+import { ThemeProvider, ThemeToggle } from '@/context/ThemeContext';
 
 function AuthenticatedApp() {
   const {profile,hasPermission,signOut}=useAuth();
@@ -70,9 +71,8 @@ function AuthenticatedApp() {
       initialCaseId={selectedCaseId} onBackToDashboard={fromDashboard?()=>navigate('dashboard'):undefined}/>}
     {active==='portal' && role==='mitarbeitend' && <StaffPortal person={profile} store={staff} surveys={onlineSurveys} cases={onlineCases}/>}
     {active==='absences' && hr && <HRAbsencesPage store={staff}/>}
-    {active==='complaints' && hr && <Complaints store={staff} hr/>}
     {active==='surveys' && hr && <><ResponsesTabs tab="surveys" onSelect={navigate}/><SurveyResults cases={onlineCases} legacy={onlineSurveys} onOpenCase={detail}/></>}
-    {active==='feedback' && hr && <><ResponsesTabs tab="feedback" onSelect={navigate}/><FeedbackInboxPage/></>}
+    {active==='feedback' && hr && <><ResponsesTabs tab="feedback" onSelect={navigate}/><FeedbackInboxPage staff={staff}/></>}
     {active==='measures' && hr && <Catalog measures={measures} onPlan={openMeasureCase}/>}
     {active==='audit' && hasPermission('audit.read') && <AuditLogPage/>}
     {active==='users' && hasPermission('users.manage') && <UserManagementPage/>}
@@ -89,7 +89,8 @@ function Root() {
 }
 
 export default function App() {
-  if (!backendConfigured) return <Demo/>;
-  if (window.location.pathname === '/umfrage') return <PollResponse/>;
-  return <AuthProvider><Root/></AuthProvider>;
+  const content=!backendConfigured ? <Demo/>
+    : window.location.pathname === '/umfrage' ? <PollResponse/>
+    : <AuthProvider><Root/></AuthProvider>;
+  return <ThemeProvider>{content}<ThemeToggle/></ThemeProvider>;
 }
