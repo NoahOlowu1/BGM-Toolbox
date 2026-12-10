@@ -8,7 +8,7 @@ import { checkDates } from '@/planning/durations';
 import { closeLocalPlanSurveys, deleteLocalPlanSurveys } from '@/staff/surveys';
 import { needsOnlyId } from '@/planning/catalog';
 import { detectPiiWarning } from '@/lib/bgmTools';
-import { allTeams, caseQuestions, decisionValid, guideComplete, type CaseDecision, type CaseInvitation, type CaseLaunch, type CasePlan, type CaseRecord, type CaseResult, type CaseStore, type Kind } from './model';
+import { allTeams, caseQuestions, decisionValid, guideComplete, MIN_CLARIFY_RESPONSES, type CaseDecision, type CaseInvitation, type CaseLaunch, type CasePlan, type CaseRecord, type CaseResult, type CaseStore, type Kind } from './model';
 
 async function rpc<T>(action: string, value: object = {}): Promise<T> {
   const {data,error} = await supabase.rpc('bgm_case', {action, payload: value});
@@ -116,7 +116,8 @@ function makeSurvey(draft: Pick<CaseLaunch,'questions'|'people'|'closes_on'>, ro
     people: [...new Set(draft.people)], closes_on: draft.closes_on, answered: [], hits: (options ?? draft.questions).map(() => 0), ideas: [] };
 }
 const result = (s: LocalSurvey, role: string): CaseResult => {
-  const ready = closed(s) && s.answered.length >= MIN_GROUP_SIZE;
+  const minimum = s.kind === 'clarify' ? MIN_CLARIFY_RESPONSES : MIN_GROUP_SIZE;
+  const ready = closed(s) && s.answered.length >= minimum;
   return { id:s.id, title:s.title, kind:s.kind, questions:s.questions, closes_on:s.closes_on, options:s.options, comparable:s.comparable,
     closed:closed(s), invited:role === 'hr' ? s.people.length : 0,
     count:ready || (!closed(s) && role === 'hr') ? s.answered.length : null,
@@ -204,7 +205,7 @@ export function demoCases(role: string, person: {id:string;team:string}, people:
         case 'groups': row.groups = value as CaseRecord['groups']; break;
         case 'ideaStep': {
           const base=row.forms.clarify;
-          if (row.plan || !base || !closed(base) || base.answered.length<MIN_GROUP_SIZE || !base.ideas.includes(String(value))) throw new Error('Diese Idee ist nicht verfügbar.');
+          if (row.plan || !base || !closed(base) || base.answered.length<MIN_CLARIFY_RESPONSES || !base.ideas.includes(String(value))) throw new Error('Diese Idee ist nicht verfügbar.');
           row.ideaSteps=[...new Set([...(row.ideaSteps??[]),String(value)])];
           break;
         }
@@ -276,9 +277,10 @@ export function demoCases(role: string, person: {id:string;team:string}, people:
       const row=rows.find(r=>r.id===id);
       const survey=row?.forms[kind];
       if(!row || row.frozen || row.finished || !survey || closed(survey)) throw new Error('Die Befragung ist nicht offen.');
-      const needed=Math.max(0,MIN_GROUP_SIZE-survey.answered.length);
+      const minimum=kind==='clarify'?MIN_CLARIFY_RESPONSES:MIN_GROUP_SIZE;
+      const needed=Math.max(0,minimum-survey.answered.length);
       const participants=survey.people.filter(p=>!survey.answered.includes(p)).slice(0,needed);
-      if(participants.length<needed)throw new Error('Für fünf Antworten müssen mindestens fünf Personen eingeladen sein.');
+      if(participants.length<needed)throw new Error(`Für ${minimum} Antworten müssen mindestens ${minimum} Personen eingeladen sein.`);
       survey.answered.push(...participants);
       survey.hits=survey.hits.map((n,i)=>n+(kind==='vote'?(i===(mode==='ok'?0:1)?needed:0):Math.min(needed,mode==='ok'?Math.max(0,needed-i):Math.min(2,i))));
       if(kind==='clarify' && needed && !survey.ideas.length) survey.ideas.push(mode==='problem'
